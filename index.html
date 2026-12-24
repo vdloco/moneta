@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#0d1117">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Судьба Предметов">
+    <title>Судьба Предметов v13.0</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Верхняя панель -->
+        <div class="top-bar">
+            <div class="stage-info" id="secretTrigger">
+                <span id="stageIcon">🪙</span>
+                <span id="stageName">Этап 1: Монета</span>
+            </div>
+            <div style="text-align: right;">
+                <div class="money-display" id="moneyDisplay">$0</div>
+                <div class="income-display" id="incomeDisplay">+$0/с</div>
+            </div>
+        </div>
+
+        <!-- Контент -->
+        <div class="content">
+            <!-- ИГРА -->
+            <div id="tab-game" class="tab-content active">
+                <div class="card active-glow" id="stageCard">
+                    <div class="card-header">
+                        <span id="stageHeader">• ЭТАП 1 • АКТИВНАЯ ЭРА</span>
+                        <span id="stageProgress">0%</span>
+                    </div>
+                    <div class="card-title" id="stageTitle">Монета</div>
+                    <div class="card-desc" id="stageDesc">Шанс Орла 50%.</div>
+                    <div class="card-footer">
+                        <span>• В ИГРЕ</span>
+                        <span class="income-gold" id="stageIncome">+$0/с</span>
+                    </div>
+                </div>
+
+                <div class="game-area">
+                    <div class="chain-badge">⛓️ ЦЕПЬ СУДЬБЫ <span id="chainCount">0</span> подряд</div>
+                    <div class="item-display" id="itemDisplay"></div>
+                    <button class="action-btn" id="actionBtn">
+                        БРОСИТЬ
+                        <small id="actionReward">Награда: $1</small>
+                    </button>
+                </div>
+
+                <div class="card">
+                    <div class="stat-row"><span>Статистика</span><span id="flipStats">Побед: 0 | Поражений: 0</span></div>
+                    <div class="stat-row"><span>Сила Судьбы (этап)</span><span id="fatePower">0</span></div>
+                    <div class="stat-bar"><div class="stat-bar-fill" id="fateBar" style="width:0%"></div></div>
+                    <div class="stat-row"><span>Страховка</span><span id="insuranceText">Нет</span></div>
+                </div>
+            </div>
+
+            <!-- ЧЕРТЁЖ -->
+            <div id="tab-tree" class="tab-content">
+                <div class="card">
+                    <div class="card-header"><span>ЧЕРТЁЖ</span><span class="income-gold" id="treeIncome">+$0/с</span></div>
+                    <div class="card-title" id="treeTitle">Древо Судьбы</div>
+                    <div class="card-desc">Нажми на узел, чтобы узнать описание. Зажми «Купить» — покупка до максимума!</div>
+                </div>
+                <div class="tree-container" id="treeContainer">
+                    <svg class="tree-svg" id="treeSvg"></svg>
+                    <div class="tree-grid-round" id="treeGrid"></div>
+                </div>
+            </div>
+
+            <!-- ЭТАПЫ -->
+            <div id="tab-stages" class="tab-content">
+                <div id="stagesList"></div>
+            </div>
+
+            <!-- ЗАКОНЫ -->
+            <div id="tab-laws" class="tab-content">
+                <div class="card-title" style="font-size:22px;">Законы</div>
+                <div id="lawsList"></div>
+                <div class="timeline-divider"><span class="timeline-badge">ЛИНИЯ ВРЕМЕНИ</span></div>
+                <div class="card reality-mult-card">
+                    <div style="font-size:9px;color:#8a92a6;">МНОЖИТЕЛЬ РЕАЛЬНОСТИ</div>
+                    <div class="reality-mult" id="realityMult">x1.00</div>
+                    <div style="font-size:10px;color:#8a92a6;" id="prestigeStats">0 Аксиома · 0 коллапс</div>
+                    <button class="btn-prestige" id="prestigeBtn" disabled>Схлопнуть линию времени</button>
+                    <button class="btn-prestige abs" id="absBtn" style="margin-top:6px;">✨ Абсолют (нужно 5 коллапсов)</button>
+                </div>
+            </div>
+
+            <!-- МАГАЗИН -->
+            <div id="tab-shop" class="tab-content">
+                <div class="card">
+                    <div class="card-title">🏪 Магазин Судьбы</div>
+                    <div class="card-desc">Трать 🔮 Осколки и ⚡ Силу Судьбы.</div>
+                    <div style="font-size:13px;color:#ffd700;font-weight:bold;margin-top:4px;">
+                        🔮 Осколки: <span id="shardsDisplay">0</span> &nbsp; ⚡ Сила: <span id="fateDisplay">0</span>
+                    </div>
+                </div>
+                <div id="shopList"></div>
+            </div>
+
+            <!-- АРТЕФАКТЫ -->
+            <div id="tab-artifacts" class="tab-content">
+                <div class="card"><div class="card-title">💎 Артефакты Судьбы</div><div class="card-desc">Постоянные бонусы. Не сбрасываются.</div></div>
+                <div class="artifact-grid" id="artifactGrid"></div>
+            </div>
+
+            <!-- НАСЛЕДИЕ -->
+            <div id="tab-legacy" class="tab-content">
+                <div class="card">
+                    <div class="card-title">✨ Наследие</div>
+                    <div class="card-desc">Глобальные таланты за Эссенцию. Не сбрасываются никогда.</div>
+                    <div style="font-size:13px;color:#b388ff;font-weight:bold;">Эссенция: <span id="essenceDisplay">0</span></div>
+                </div>
+                <div class="legacy-grid" id="legacyGrid"></div>
+            </div>
+
+            <!-- БОСС -->
+            <div id="tab-boss" class="tab-content">
+                <div id="bossArea"></div>
+            </div>
+
+            <!-- ПРОФИЛЬ -->
+            <div id="tab-profile" class="tab-content">
+                <div class="card profile-card">
+                    <div class="profile-avatar" id="profileAvatar">🎮</div>
+                    <div>
+                        <div class="profile-name" id="profileName">Игрок</div>
+                        <div class="profile-stats" id="profileStats">Статистика</div>
+                    </div>
+                </div>
+                <div class="card" id="statsCard"></div>
+            </div>
+
+            <!-- ДОСТИЖЕНИЯ -->
+            <div id="tab-achievements" class="tab-content">
+                <div class="card"><div class="card-title">🏆 Достижения</div><div class="card-desc">Награда: 🔮 Осколки Судьбы (1–50)</div></div>
+                <div class="achieve-grid" id="achieveGrid"></div>
+            </div>
+
+            <!-- НАСТРОЙКИ -->
+            <div id="tab-settings" class="tab-content">
+                <div class="card daily-card">
+                    <div style="font-size:9px;color:#8a92a6;">ЕЖЕДНЕВНАЯ НАГРАДА</div>
+                    <div style="font-size:16px;font-weight:bold;color:#ffd700;margin:4px 0;" id="dailyRewardText">+$1,000</div>
+                    <div style="font-size:10px;color:#8a92a6;" id="dailyTimer">Доступно сейчас</div>
+                    <button class="daily-btn" id="dailyBtn">Забрать награду</button>
+                </div>
+                <div class="card">
+                    <div class="card-title">⚙️ Настройки</div>
+                    <div class="setting-row"><span>Звуковые эффекты</span><div class="switch on" id="soundSwitch"></div></div>
+                    <div class="setting-row"><span>Вибрация</span><div class="switch on" id="vibrateSwitch"></div></div>
+                    <div class="setting-row"><span>Анимации</span><div class="switch on" id="animSwitch"></div></div>
+                    <div class="setting-row"><span>Показывать шанс</span><div class="switch on" id="chanceSwitch"></div></div>
+                </div>
+                <div class="card">
+                    <div class="card-title">💾 Сохранение</div>
+                    <button class="btn-small" style="width:100%;padding:7px;margin-bottom:5px;background:#2a3346;" id="exportBtn">Экспортировать</button>
+                    <button class="btn-small" style="width:100%;padding:7px;margin-bottom:5px;background:#2a3346;" id="importBtn">Импортировать</button>
+                    <button class="btn-small" style="width:100%;padding:7px;background:#ff5252;color:#fff;border:none;" id="resetBtn">Сбросить всё</button>
+                </div>
+                <div class="card"><div class="card-title">ℹ️ О игре</div><div class="card-desc">v13.0. Админка: 5 кликов по этапу вверху слева. Пароль: 12312.</div></div>
+            </div>
+        </div>
+
+        <!-- Нижняя навигация -->
+        <div class="bottom-nav">
+            <div class="nav-item active" data-tab="game"><div class="nav-icon">🎯</div><span>Игра</span></div>
+            <div class="nav-item" data-tab="tree"><div class="nav-icon">🌳</div><span>Древо</span></div>
+            <div class="nav-item" data-tab="laws"><div class="nav-icon">⚖️</div><span>Законы</span></div>
+            <div class="nav-item" data-tab="stages"><div class="nav-icon">📋</div><span>Этапы</span></div>
+            <div class="nav-item" data-tab="shop"><div class="nav-icon">🏪</div><span>Магаз.</span></div>
+            <div class="nav-item" data-tab="artifacts"><div class="nav-icon">💎</div><span>Артеф.</span></div>
+            <div class="nav-item" data-tab="legacy"><div class="nav-icon">✨</div><span>Наслед.</span></div>
+            <div class="nav-item" data-tab="boss"><div class="nav-icon">👹</div><span>Босс</span></div>
+            <div class="nav-item" data-tab="profile"><div class="nav-icon">👤</div><span>Профиль</span></div>
+            <div class="nav-item" data-tab="achievements"><div class="nav-icon">🏆</div><span>Нагр.</span></div>
+            <div class="nav-item" data-tab="settings"><div class="nav-icon">⚙️</div><span>Настр.</span></div>
+        </div>
+
+        <!-- Попап узла -->
+        <div class="node-popup" id="nodePopup">
+            <div class="node-popup-box">
+                <div class="node-popup-title" id="nodePopupTitle">Название</div>
+                <div class="node-popup-desc" id="nodePopupDesc">Описание</div>
+                <div class="node-popup-level" id="nodePopupLevel">Уровень</div>
+                <div class="node-popup-cost" id="nodePopupCost">Стоимость</div>
+                <button class="node-popup-btn" id="nodePopupBuy">Купить</button>
+                <button class="node-popup-close" id="nodePopupClose">Закрыть</button>
+            </div>
+        </div>
+
+        <!-- Админ-панель -->
+        <div class="admin-overlay" id="adminOverlay">
+            <div class="admin-box">
+                <h3>🔐 Админ-панель v13.0</h3>
+                <div id="adminLogin">
+                    <input type="password" class="admin-input" id="adminPassword" placeholder="Введите пароль...">
+                    <button class="admin-btn" id="adminLoginBtn">Войти</button>
+                    <button class="admin-btn dark" id="adminCloseBtn">Отмена</button>
+                </div>
+                <div id="adminPanel" style="display:none;">
+                    <div class="admin-section-title">💰 Точные значения</div>
+                    <div class="admin-set-row">
+                        <input type="number" id="adminSetMoney" placeholder="Деньги ($)">
+                        <button onclick="adminSet('money')">ОК</button>
+                    </div>
+                    <div class="admin-set-row">
+                        <input type="number" id="adminSetShards" placeholder="Осколки (🔮)">
+                        <button onclick="adminSet('shards')">ОК</button>
+                    </div>
+                    <div class="admin-set-row">
+                        <input type="number" id="adminSetEssence" placeholder="Эссенция (✨)">
+                        <button onclick="adminSet('essence')">ОК</button>
+                    </div>
+                    <div class="admin-set-row">
+                        <input type="number" id="adminSetFate" placeholder="Сила (⚡)">
+                        <button onclick="adminSet('fatePower')">ОК</button>
+                    </div>
+
+                    <div class="admin-section-title">💰 Быстрые добавки</div>
+                    <button class="admin-btn green" id="adminMoneyBtn">+$1,000,000</button>
+                    <button class="admin-btn gold" id="adminShardsBtn">+100 Осколков</button>
+                    <button class="admin-btn gold" id="adminEssenceBtn">+10 Эссенции</button>
+
+                    <div class="admin-section-title">🚀 Прогресс</div>
+                    <button class="admin-btn purple" id="adminStageBtn">Открыть все этапы</button>
+                    <button class="admin-btn purple" id="adminMaxUpgradesBtn">Макс. улучшения (текущий)</button>
+                    <button class="admin-btn purple" id="adminStabilizeBtn">Стабилизировать этап</button>
+
+                    <div class="admin-section-title">🧪 Эксперименты</div>
+                    <button class="admin-btn dark" id="adminAutoBtn">Авто-бросок вкл/выкл</button>
+                    <button class="admin-btn dark" id="adminPuzzleBtn">Открыть пасхалку</button>
+                    <button class="admin-btn dark" id="adminResetBtn">Сбросить всё</button>
+                    <button class="admin-btn dark" id="adminExitBtn">Закрыть</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Пасхалка -->
+        <div class="easter-overlay" id="easterOverlay">
+            <div class="easter-icon">🥚</div>
+            <div class="easter-title">Ты нашёл Пасхалку!</div>
+            <div class="easter-text" id="easterText">«Судьба любит смелых.»</div>
+            <button class="easter-btn" id="easterCloseBtn">Забрать награду</button>
+        </div>
+
+        <div class="toast" id="toast"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
