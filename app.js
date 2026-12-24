@@ -1,53 +1,88 @@
-// ================== ПРЕДМЕТЫ ==================
+// ================== ПРЕДМЕТЫ (10 УЗЛОВ НА ЭТАП) ==================
 const ITEMS = {
     coin: { id:'coin', name:'Монета', icon:'🪙', desc:'Шанс Орла 50%.', baseReward:1, income:0.1, reqChain:8, reqUpgrades:40, upgrades:[
         {id:'c_chance',name:'Истинный край',desc:'+2% к шансу орла',baseCost:10,costMult:1.8,maxLevel:30,unlockReq:0},
         {id:'c_income',name:'Золотая жила',desc:'+15% к доходу',baseCost:15,costMult:1.7,maxLevel:20,unlockReq:0},
         {id:'c_chain',name:'Цепь судьбы',desc:'+5% к награде за шаг цепи',baseCost:50,costMult:2.2,maxLevel:15,unlockReq:2},
         {id:'c_crit',name:'Критический орёл',desc:'+5% шанс крита',baseCost:250,costMult:2.5,maxLevel:10,unlockReq:5},
-        {id:'c_ins',name:'Страховка',desc:'Сохраняет 10% цепи',baseCost:300,costMult:2.8,maxLevel:8,unlockReq:10}
+        {id:'c_ins',name:'Страховка',desc:'Сохраняет 10% цепи',baseCost:300,costMult:2.8,maxLevel:8,unlockReq:10},
+        {id:'c_allin',name:'Пан или пропал',desc:'5% шанс пусто, но при орле ×2',baseCost:600,costMult:2.6,maxLevel:5,unlockReq:15},
+        {id:'c_double',name:'Двойной орёл',desc:'10% шанс +2 к серии',baseCost:1200,costMult:2.8,maxLevel:5,unlockReq:20},
+        {id:'c_edge',name:'Ребро',desc:'1% шанс джекпот ×10',baseCost:2500,costMult:3.2,maxLevel:3,unlockReq:30},
+        {id:'c_dust',name:'Золотая пыль',desc:'При решке +5% денег',baseCost:5000,costMult:2.5,maxLevel:5,unlockReq:40},
+        {id:'c_persist',name:'Упорство',desc:'При проигрыше сохранить 1 серию',baseCost:10000,costMult:3.0,maxLevel:3,unlockReq:50}
     ]},
     dice: { id:'dice', name:'Кости', icon:'🎲', desc:'Бросай кость. 6 — джекпот.', baseReward:5, income:1, reqChain:15, reqUpgrades:60, upgrades:[
         {id:'d_edge1',name:'Грань один',desc:'+10% шанс 6',baseCost:100,costMult:1.9,maxLevel:10,unlockReq:0},
         {id:'d_edge2',name:'Грань два',desc:'+15% к награде',baseCost:150,costMult:1.8,maxLevel:15,unlockReq:0},
-        {id:'d_throw',name:'Механизм броска',desc:'+5% к мин. грани',baseCost:300,costMult:2.2,maxLevel:5,unlockReq:2},
-        {id:'d_crit',name:'Бросок судьбы',desc:'+5% шанс крита',baseCost:500,costMult:2.5,maxLevel:8,unlockReq:5},
-        {id:'d_combo',name:'Комбо',desc:'+10% при серии 3+',baseCost:700,costMult:2.4,maxLevel:10,unlockReq:10}
+        {id:'d_count',name:'Количество кубиков',desc:'Открывает бросок 2 кубиков (сумма 2-12)',baseCost:300,costMult:2.5,maxLevel:5,unlockReq:2},
+        {id:'d_double',name:'Дубль',desc:'2 одинаковых ×2, 3 ×3, 4 ×4, 5 ×5',baseCost:500,costMult:2.4,maxLevel:5,unlockReq:5},
+        {id:'d_crit',name:'Бросок судьбы',desc:'+5% шанс крита',baseCost:800,costMult:2.5,maxLevel:8,unlockReq:10},
+        {id:'d_combo',name:'Комбо',desc:'+10% при серии 3+',baseCost:1200,costMult:2.4,maxLevel:10,unlockReq:15},
+        {id:'d_allin',name:'Пан или пропал',desc:'5% шанс пусто, но при 6 ×2',baseCost:2000,costMult:2.6,maxLevel:5,unlockReq:20},
+        {id:'d_even',name:'Чёт/Нечет',desc:'+20% к награде при чётном',baseCost:3500,costMult:2.5,maxLevel:5,unlockReq:30},
+        {id:'d_shield',name:'Костяной щит',desc:'При поражении сохраняет 20% цепи',baseCost:6000,costMult:2.7,maxLevel:5,unlockReq:40},
+        {id:'d_gold',name:'Золотая кость',desc:'5% шанс, что грань считается за 6',baseCost:10000,costMult:3.0,maxLevel:3,unlockReq:50}
     ]},
     deck: { id:'deck', name:'Колода', icon:'🃏', desc:'Тяни карту. Туз — джекпот.', baseReward:10, income:5, reqChain:25, reqUpgrades:80, upgrades:[
         {id:'k_ace',name:'Туз в рукаве',desc:'+5% шанс Туза',baseCost:500,costMult:2.0,maxLevel:10,unlockReq:0},
         {id:'k_face',name:'Королевская масть',desc:'+20% к награде',baseCost:800,costMult:1.9,maxLevel:15,unlockReq:0},
-        {id:'k_shuffle',name:'Тасование',desc:'+10% к мин. рангу',baseCost:1200,costMult:2.3,maxLevel:5,unlockReq:2},
-        {id:'k_crit',name:'Джокер',desc:'+5% шанс крита',baseCost:2000,costMult:2.5,maxLevel:8,unlockReq:5},
-        {id:'k_stack',name:'Краплёная колода',desc:'+10% при серии 4+',baseCost:3000,costMult:2.4,maxLevel:10,unlockReq:10}
+        {id:'k_two',name:'Две карты',desc:'Тянешь 2 карты, берётся лучшая',baseCost:1500,costMult:2.4,maxLevel:5,unlockReq:2},
+        {id:'k_color',name:'Красное/Чёрное',desc:'+15% за красную масть',baseCost:2500,costMult:2.3,maxLevel:5,unlockReq:5},
+        {id:'k_crit',name:'Джокер',desc:'+5% шанс крита',baseCost:4000,costMult:2.5,maxLevel:8,unlockReq:10},
+        {id:'k_stack',name:'Краплёная колода',desc:'+10% при серии 4+',baseCost:6000,costMult:2.4,maxLevel:10,unlockReq:15},
+        {id:'k_allin',name:'Пан или пропал',desc:'5% шанс пусто, но при Тузе ×2',baseCost:10000,costMult:2.6,maxLevel:5,unlockReq:20},
+        {id:'k_discard',name:'Сброс',desc:'1 перетяжка при плохой карте',baseCost:18000,costMult:2.7,maxLevel:3,unlockReq:30},
+        {id:'k_trump',name:'Козырная карта',desc:'10% шанс, что карта = Туз',baseCost:30000,costMult:3.0,maxLevel:3,unlockReq:40},
+        {id:'k_shuffle',name:'Тасование',desc:'+10% к мин. рангу',baseCost:50000,costMult:2.4,maxLevel:5,unlockReq:50}
     ]},
     wheel: { id:'wheel', name:'Колесо', icon:'🎡', desc:'Крути колесо.', baseReward:25, income:25, reqChain:35, reqUpgrades:100, upgrades:[
         {id:'w_luck',name:'Смазка',desc:'+5% шанс хорошего сектора',baseCost:2000,costMult:2.0,maxLevel:10,unlockReq:0},
         {id:'w_mult',name:'Множитель',desc:'+15% к награде',baseCost:3000,costMult:1.9,maxLevel:15,unlockReq:0},
-        {id:'w_spin',name:'Инерция',desc:'+10% к мин. множителю',baseCost:5000,costMult:2.3,maxLevel:5,unlockReq:2},
-        {id:'w_crit',name:'Джекпот',desc:'+5% шанс крита',baseCost:8000,costMult:2.5,maxLevel:8,unlockReq:5},
-        {id:'w_combo',name:'Серия',desc:'+10% при серии 5+',baseCost:12000,costMult:2.4,maxLevel:10,unlockReq:10}
+        {id:'w_brake',name:'Стоп-кран',desc:'Можно остановить колесо вручную',baseCost:6000,costMult:2.4,maxLevel:3,unlockReq:2},
+        {id:'w_reverse',name:'Реверс',desc:'10% шанс обратного вращения (×2)',baseCost:10000,costMult:2.5,maxLevel:5,unlockReq:5},
+        {id:'w_crit',name:'Джекпот',desc:'+5% шанс крита',baseCost:15000,costMult:2.5,maxLevel:8,unlockReq:10},
+        {id:'w_combo',name:'Серия',desc:'+10% при серии 5+',baseCost:22000,costMult:2.4,maxLevel:10,unlockReq:15},
+        {id:'w_allin',name:'Пан или пропал',desc:'5% шанс пусто, но при x10 ×2',baseCost:35000,costMult:2.6,maxLevel:5,unlockReq:20},
+        {id:'w_double',name:'Двойной сектор',desc:'Больше секторов, редко x20',baseCost:55000,costMult:2.6,maxLevel:5,unlockReq:30},
+        {id:'w_gold',name:'Золотой сектор',desc:'5% шанс x50',baseCost:85000,costMult:2.8,maxLevel:3,unlockReq:40},
+        {id:'w_spin',name:'Инерция',desc:'+10% к мин. множителю',baseCost:120000,costMult:2.3,maxLevel:5,unlockReq:50}
     ]},
     drop: { id:'drop', name:'Падение', icon:'🪨', desc:'Поймай камень в зоне.', baseReward:150, income:150, reqChain:50, reqUpgrades:120, upgrades:[
         {id:'p_zone',name:'Широкая зона',desc:'+10% к ширине зоны',baseCost:10000,costMult:2.0,maxLevel:10,unlockReq:0},
         {id:'p_speed',name:'Замедление',desc:'-5% к скорости',baseCost:15000,costMult:2.0,maxLevel:8,unlockReq:0},
-        {id:'p_reward',name:'Тяжёлый камень',desc:'+20% к награде',baseCost:20000,costMult:1.9,maxLevel:15,unlockReq:2},
-        {id:'p_crit',name:'Точное попадание',desc:'+5% шанс крита',baseCost:30000,costMult:2.5,maxLevel:8,unlockReq:5},
-        {id:'p_combo',name:'Цепь падений',desc:'+10% при серии 5+',baseCost:50000,costMult:2.4,maxLevel:10,unlockReq:10}
+        {id:'p_double',name:'Двойной камень',desc:'Падают 2 камня, нужно поймать оба',baseCost:30000,costMult:2.4,maxLevel:3,unlockReq:2},
+        {id:'p_bounce',name:'Отскок',desc:'Второй шанс поймать камень',baseCost:50000,costMult:2.5,maxLevel:3,unlockReq:5},
+        {id:'p_crit',name:'Точное попадание',desc:'+5% шанс крита',baseCost:80000,costMult:2.5,maxLevel:8,unlockReq:10},
+        {id:'p_combo',name:'Цепь падений',desc:'+10% при серии 5+',baseCost:120000,costMult:2.4,maxLevel:10,unlockReq:15},
+        {id:'p_allin',name:'Пан или пропал',desc:'5% шанс исчезновения, но при попадании ×2',baseCost:180000,costMult:2.6,maxLevel:5,unlockReq:20},
+        {id:'p_wind',name:'Ветер',desc:'Снос камня, но награда выше',baseCost:280000,costMult:2.5,maxLevel:5,unlockReq:30},
+        {id:'p_grav',name:'Гравитация',desc:'Тап для замедления падения',baseCost:450000,costMult:2.6,maxLevel:3,unlockReq:40},
+        {id:'p_heavy',name:'Тяжёлый камень',desc:'+20% к награде',baseCost:700000,costMult:1.9,maxLevel:15,unlockReq:50}
     ]},
     spark: { id:'spark', name:'Ток', icon:'⚡', desc:'Останови заряд в зоне.', baseReward:1000, income:1000, reqChain:70, reqUpgrades:150, upgrades:[
         {id:'s_zone',name:'Стабилизатор',desc:'+10% к зоне',baseCost:50000,costMult:2.0,maxLevel:10,unlockReq:0},
         {id:'s_speed',name:'Конденсатор',desc:'-5% к скорости',baseCost:75000,costMult:2.0,maxLevel:8,unlockReq:0},
-        {id:'s_reward',name:'Сверхпроводник',desc:'+20% к награде',baseCost:100000,costMult:1.9,maxLevel:15,unlockReq:2},
-        {id:'s_crit',name:'Разряд',desc:'+5% шанс крита',baseCost:150000,costMult:2.5,maxLevel:8,unlockReq:5},
-        {id:'s_combo',name:'Цепь тока',desc:'+10% при серии 5+',baseCost:250000,costMult:2.4,maxLevel:10,unlockReq:10}
+        {id:'s_doublezone',name:'Двойная зона',desc:'Две зоны, попадание в обе → ×3',baseCost:150000,costMult:2.4,maxLevel:3,unlockReq:2},
+        {id:'s_overload',name:'Перегрузка',desc:'Можно зарядить >100% (шанс взрыва)',baseCost:250000,costMult:2.5,maxLevel:3,unlockReq:5},
+        {id:'s_crit',name:'Разряд',desc:'+5% шанс крита',baseCost:400000,costMult:2.5,maxLevel:8,unlockReq:10},
+        {id:'s_combo',name:'Цепь тока',desc:'+10% при серии 5+',baseCost:600000,costMult:2.4,maxLevel:10,unlockReq:15},
+        {id:'s_allin',name:'Пан или пропал',desc:'5% шанс замыкания, но при разряде ×2',baseCost:900000,costMult:2.6,maxLevel:5,unlockReq:20},
+        {id:'s_lightning',name:'Молния',desc:'5% шанс джекпота',baseCost:1400000,costMult:2.8,maxLevel:3,unlockReq:30},
+        {id:'s_isolate',name:'Изоляция',desc:'При промахе сохраняет 30% заряда',baseCost:2200000,costMult:2.7,maxLevel:5,unlockReq:40},
+        {id:'s_reward',name:'Сверхпроводник',desc:'+20% к награде',baseCost:3500000,costMult:1.9,maxLevel:15,unlockReq:50}
     ]},
-    crystal: { id:'crystal', name:'Кристалл', icon:'💎', desc:'Угадай кристалл с наградой. 5 кристаллов!', baseReward:10000, income:10000, reqChain:100, reqUpgrades:200, upgrades:[
+    crystal: { id:'crystal', name:'Кристалл', icon:'💎', desc:'Угадай кристалл. 5 кристаллов!', baseReward:10000, income:10000, reqChain:100, reqUpgrades:200, upgrades:[
         {id:'cr_luck',name:'Ясновидение',desc:'+5% шанс угадать',baseCost:250000,costMult:2.0,maxLevel:10,unlockReq:0},
         {id:'cr_reward',name:'Огранка',desc:'+20% к награде',baseCost:400000,costMult:1.9,maxLevel:15,unlockReq:0},
-        {id:'cr_crit',name:'Сияние',desc:'+5% шанс крита',baseCost:600000,costMult:2.5,maxLevel:8,unlockReq:2},
-        {id:'cr_multi',name:'Мультикристалл',desc:'+1 шанс выбрать 2 кристалла',baseCost:800000,costMult:2.3,maxLevel:3,unlockReq:5},
-        {id:'cr_combo',name:'Кристальная сеть',desc:'+10% при серии 5+',baseCost:1000000,costMult:2.4,maxLevel:10,unlockReq:10}
+        {id:'cr_six',name:'Шестой кристалл',desc:'Добавляет 6-й кристалл',baseCost:800000,costMult:2.5,maxLevel:3,unlockReq:2},
+        {id:'cr_resonance',name:'Резонанс',desc:'2 угадывания подряд → ×3',baseCost:1200000,costMult:2.6,maxLevel:3,unlockReq:5},
+        {id:'cr_crit',name:'Сияние',desc:'+5% шанс крита',baseCost:1800000,costMult:2.5,maxLevel:8,unlockReq:10},
+        {id:'cr_combo',name:'Кристальная сеть',desc:'+10% при серии 5+',baseCost:2600000,costMult:2.4,maxLevel:10,unlockReq:15},
+        {id:'cr_allin',name:'Пан или пропал',desc:'5% шанс все пустые, но при угадывании ×2',baseCost:3800000,costMult:2.6,maxLevel:5,unlockReq:20},
+        {id:'cr_dark',name:'Тёмный кристалл',desc:'5% шанс, награда ×5',baseCost:5500000,costMult:2.8,maxLevel:3,unlockReq:30},
+        {id:'cr_armor',name:'Кристальная броня',desc:'При ошибке сохраняет 50% серии',baseCost:8000000,costMult:2.7,maxLevel:5,unlockReq:40},
+        {id:'cr_multi',name:'Мультикристалл',desc:'+1 шанс выбрать 2 кристалла',baseCost:12000000,costMult:2.3,maxLevel:3,unlockReq:50}
     ]}
 };
 const ITEM_ORDER = ['coin','dice','deck','wheel','drop','spark','crystal'];
@@ -149,7 +184,7 @@ const defaultState = {
     activeBuffs:{ autoFlip:false, instantChance:0, x2income:0, plus10chance:0 }
 };
 
-let state = JSON.parse(localStorage.getItem('fateCoinSaveV13')) || JSON.parse(JSON.stringify(defaultState));
+let state = JSON.parse(localStorage.getItem('fateCoinSaveV14')) || JSON.parse(JSON.stringify(defaultState));
 if(!state.upgrades) state.upgrades={};
 if(!state.artifacts) state.artifacts={};
 if(!state.legacy) state.legacy={};
@@ -217,6 +252,9 @@ function getUpgradeCost(itemId, upg) {
     const level = (state.upgrades[itemId] && state.upgrades[itemId][upg.id]) || 0;
     return Math.floor(upg.baseCost * Math.pow(upg.costMult, level));
 }
+function getUpgLvl(id) {
+    return (state.upgrades[state.currentItem] && state.upgrades[state.currentItem][id]) || 0;
+}
 
 function getArtifactBonus(type) {
     let bonus = 0;
@@ -233,16 +271,15 @@ function getArtifactBonus(type) {
 
 function getSuccessChance() {
     let base = 50;
-    if (state.currentItem === 'coin') { base += (getCurrentUpgrades()['c_chance'] || 0) * 2; if (state.chain >= 5) base += (getCurrentUpgrades()['c_crit'] || 0) * 1; }
-    else if (state.currentItem === 'dice') base = 40 + (getCurrentUpgrades()['d_edge1'] || 0) * 2;
-    else if (state.currentItem === 'deck') base = 20 + (getCurrentUpgrades()['k_ace'] || 0) * 2;
-    else if (state.currentItem === 'wheel') base = 50 + (getCurrentUpgrades()['w_luck'] || 0) * 2;
-    else if (state.currentItem === 'drop') base = 40 + (getCurrentUpgrades()['p_zone'] || 0) * 2;
-    else if (state.currentItem === 'spark') base = 40 + (getCurrentUpgrades()['s_zone'] || 0) * 2;
-    else if (state.currentItem === 'crystal') base = 33 + (getCurrentUpgrades()['cr_luck'] || 0) * 2;
+    if (state.currentItem === 'coin') { base += getUpgLvl('c_chance') * 2; if (state.chain >= 5) base += getUpgLvl('c_crit') * 1; }
+    else if (state.currentItem === 'dice') base = 40 + getUpgLvl('d_edge1') * 2;
+    else if (state.currentItem === 'deck') base = 20 + getUpgLvl('k_ace') * 2;
+    else if (state.currentItem === 'wheel') base = 50 + getUpgLvl('w_luck') * 2;
+    else if (state.currentItem === 'drop') base = 40 + getUpgLvl('p_zone') * 2;
+    else if (state.currentItem === 'spark') base = 40 + getUpgLvl('s_zone') * 2;
+    else if (state.currentItem === 'crystal') base = 33 + getUpgLvl('cr_luck') * 2;
     base *= getArtifactBonus('chance');
-    const legacyBonus = (state.legacy['l_chance'] || 0) * 2;
-    base += legacyBonus;
+    base += (state.legacy['l_chance'] || 0) * 2;
     if (state.activeBuffs.plus10chance > 0) base += 10;
     if (state.activeEvent) {
         const ev = EVENTS.find(e => e.id === state.activeEvent);
@@ -254,11 +291,10 @@ function getSuccessChance() {
 function getIncomePerSecond() {
     let base = 0;
     state.unlockedItems.forEach(id => { base += ITEMS[id].income * (1 + state.unlockedItems.indexOf(id) * 0.5); });
-    let mult = 1 + ((state.upgrades['coin'] && state.upgrades['coin']['c_income']) || 0) * 0.15;
+    let mult = 1 + getUpgLvl('c_income') * 0.15;
     mult *= state.prestigeMultiplier;
     mult *= getArtifactBonus('income');
-    const legacyIncome = 1 + (state.legacy['l_income'] || 0) * 0.10;
-    mult *= legacyIncome;
+    mult *= 1 + (state.legacy['l_income'] || 0) * 0.10;
     if (state.activeBuffs.x2income > 0) mult *= 2;
     if (state.activeEvent === 'golden') mult *= 2;
     return base * mult;
@@ -268,13 +304,13 @@ function getActionReward() {
     const item = getCurrentItem();
     let base = item.baseReward;
     let mult = state.prestigeMultiplier;
-    if (state.currentItem === 'coin') { mult *= 1 + ((getCurrentUpgrades()['c_income'] || 0) * 0.1); mult *= 1 + (state.chain * 0.05 * (1 + (getCurrentUpgrades()['c_chain'] || 0) * 0.05)); }
-    else if (state.currentItem === 'dice') { mult *= 1 + ((getCurrentUpgrades()['d_edge2'] || 0) * 0.15); if (state.chain >= 3) mult *= 1 + ((getCurrentUpgrades()['d_combo'] || 0) * 0.1); }
-    else if (state.currentItem === 'deck') { mult *= 1 + ((getCurrentUpgrades()['k_face'] || 0) * 0.2); if (state.chain >= 4) mult *= 1 + ((getCurrentUpgrades()['k_stack'] || 0) * 0.1); }
-    else if (state.currentItem === 'wheel') { mult *= 1 + ((getCurrentUpgrades()['w_mult'] || 0) * 0.15); if (state.chain >= 5) mult *= 1 + ((getCurrentUpgrades()['w_combo'] || 0) * 0.1); }
-    else if (state.currentItem === 'drop') { mult *= 1 + ((getCurrentUpgrades()['p_reward'] || 0) * 0.2); if (state.chain >= 5) mult *= 1 + ((getCurrentUpgrades()['p_combo'] || 0) * 0.1); }
-    else if (state.currentItem === 'spark') { mult *= 1 + ((getCurrentUpgrades()['s_reward'] || 0) * 0.2); if (state.chain >= 5) mult *= 1 + ((getCurrentUpgrades()['s_combo'] || 0) * 0.1); }
-    else if (state.currentItem === 'crystal') { mult *= 1 + ((getCurrentUpgrades()['cr_reward'] || 0) * 0.2); if (state.chain >= 5) mult *= 1 + ((getCurrentUpgrades()['cr_combo'] || 0) * 0.1); }
+    if (state.currentItem === 'coin') { mult *= 1 + getUpgLvl('c_income') * 0.1; mult *= 1 + (state.chain * 0.05 * (1 + getUpgLvl('c_chain') * 0.05)); }
+    else if (state.currentItem === 'dice') { mult *= 1 + getUpgLvl('d_edge2') * 0.15; if (state.chain >= 3) mult *= 1 + getUpgLvl('d_combo') * 0.1; }
+    else if (state.currentItem === 'deck') { mult *= 1 + getUpgLvl('k_face') * 0.2; if (state.chain >= 4) mult *= 1 + getUpgLvl('k_stack') * 0.1; }
+    else if (state.currentItem === 'wheel') { mult *= 1 + getUpgLvl('w_mult') * 0.15; if (state.chain >= 5) mult *= 1 + getUpgLvl('w_combo') * 0.1; }
+    else if (state.currentItem === 'drop') { mult *= 1 + getUpgLvl('p_reward') * 0.2; if (state.chain >= 5) mult *= 1 + getUpgLvl('p_combo') * 0.1; }
+    else if (state.currentItem === 'spark') { mult *= 1 + getUpgLvl('s_reward') * 0.2; if (state.chain >= 5) mult *= 1 + getUpgLvl('s_combo') * 0.1; }
+    else if (state.currentItem === 'crystal') { mult *= 1 + getUpgLvl('cr_reward') * 0.2; if (state.chain >= 5) mult *= 1 + getUpgLvl('cr_combo') * 0.1; }
     if (state.activeEvent === 'golden') mult *= 2;
     return base * mult;
 }
@@ -298,8 +334,9 @@ function renderItemDisplay() {
     } else if (item === 'spark') {
         container.innerHTML = `<div class="spark-area" id="sparkArea"><div class="spark-bar"><div class="spark-fill" id="sparkFill" style="height:0%"></div></div><div class="spark-zone"></div></div><div class="chance-badge" id="chanceBadge">${getSuccessChance().toFixed(0)}% ШАНС</div>`;
     } else if (item === 'crystal') {
+        const count = 5 + (getUpgLvl('cr_six') > 0 ? 1 : 0);
         let html = `<div class="crystal-area" id="crystalArea">`;
-        for (let i = 0; i < 5; i++) html += `<div class="crystal" data-idx="${i}"></div>`;
+        for (let i = 0; i < count; i++) html += `<div class="crystal" data-idx="${i}"></div>`;
         html += `</div>`;
         container.innerHTML = html;
     }
@@ -351,60 +388,197 @@ function performAction() {
     else if (item === 'spark') startSpark();
     else if (item === 'crystal') { isActionInProgress = false; if (btn) btn.disabled = false; }
 }
-function resolveCoin() { const chance = Math.min(99, getSuccessChance()); const isWin = Math.random() * 100 <= chance; finishAction(isWin, isWin ? 'ОРЁЛ!' : 'РЕШКА...'); }
+
+// Бросок монеты с новыми узлами
+function resolveCoin() {
+    const chance = Math.min(99, getSuccessChance());
+    const allIn = getUpgLvl('c_allin') > 0;
+    let mult = 1;
+    let msg = '';
+    const isWin = Math.random() * 100 <= chance;
+    if (allIn && Math.random() * 100 < 5) {
+        // Пан или пропал: 5% пусто
+        isActionInProgress = false;
+        const btn = document.getElementById('actionBtn'); if (btn) btn.disabled = false;
+        state.losses++;
+        showToast('💀 Пан или пропал: пусто!', false);
+        updateUI(); saveGame();
+        return;
+    }
+    if (isWin) {
+        if (allIn) { mult *= 2; msg = ' (×2 от Пан или пропал)'; }
+        const edgeChance = getUpgLvl('c_edge') * 1;
+        if (edgeChance > 0 && Math.random() * 100 < edgeChance) { mult *= 10; msg = ' (РЕБРО ×10!)'; }
+        if (getUpgLvl('c_double') > 0 && Math.random() * 100 < 10) { state.chain += 1; msg += ' (+2 серия)'; }
+        finishAction(true, 'ОРЁЛ!' + msg, mult);
+    } else {
+        const dustBonus = getActionReward() * (getUpgLvl('c_dust') * 0.05);
+        if (dustBonus > 0) { state.money += dustBonus; state.totalMoney += dustBonus; }
+        if (getUpgLvl('c_persist') > 0 && state.chain > 0) {
+            state.losses++;
+            state.chain = Math.max(0, state.chain - 1);
+            showToast('🪙 Упорство: серия сохранена!', false);
+            isActionInProgress = false;
+            if (btn) btn.disabled = false;
+            updateUI(); saveGame();
+            return;
+        }
+        finishAction(false, 'РЕШКА...', 1);
+    }
+}
+
+// Бросок костей с дублем и количеством кубиков
 function resolveDice() {
-    const chance = getSuccessChance(); let roll = Math.floor(Math.random() * 6) + 1; if (Math.random() * 100 < chance) roll = 6;
-    renderDicePips(roll); const isWin = roll >= 3; let rewardMult = roll / 3;
-    if (roll === 6) { finishAction(true, '🎲 ШЕСТЁРКА!', rewardMult * 2); return; }
-    finishAction(isWin, `🎲 Выпало ${roll}`, rewardMult);
+    const chance = getSuccessChance();
+    const diceCount = 1 + Math.min(4, getUpgLvl('d_count') * 1);
+    const rolls = [];
+    for (let i = 0; i < diceCount; i++) {
+        let r = Math.floor(Math.random() * 6) + 1;
+        if (Math.random() * 100 < chance) r = 6;
+        if (getUpgLvl('d_gold') > 0 && Math.random() * 100 < 5) r = 6;
+        rolls.push(r);
+    }
+    const sum = rolls.reduce((a, b) => a + b, 0);
+    const maxRoll = Math.max(...rolls);
+    let mult = 1;
+    let msg = `🎲 Выпало: ${rolls.join('+')} = ${sum}`;
+    // Дубль
+    if (getUpgLvl('d_double') > 0) {
+        const counts = {};
+        rolls.forEach(r => counts[r] = (counts[r] || 0) + 1);
+        const maxCount = Math.max(...Object.values(counts));
+        if (maxCount >= 2) { mult *= maxCount; msg += ` (ДУБЛЬ ×${maxCount})`; }
+    }
+    const isWin = maxRoll >= 3;
+    if (getUpgLvl('d_even') > 0 && sum % 2 === 0) { mult *= 1.2; msg += ' (чёт +20%)'; }
+    if (getUpgLvl('d_allin') > 0 && Math.random() * 100 < 5) {
+        isActionInProgress = false;
+        const btn = document.getElementById('actionBtn'); if (btn) btn.disabled = false;
+        state.losses++;
+        showToast('💀 Пан или пропал: пусто!', false);
+        updateUI(); saveGame();
+        return;
+    }
+    if (isWin && getUpgLvl('d_allin') > 0) mult *= 2;
+    renderDicePips(maxRoll);
+    finishAction(isWin, msg, mult * (maxRoll / 3));
 }
+
+// Колода
 function resolveDeck() {
-    const chance = getSuccessChance(); const ranks = ['2','3','4','5','6','7','8','9','10','J','Q','K','A'];
-    let idx = Math.floor(Math.random() * ranks.length); if (Math.random() * 100 < chance) idx = ranks.length - 1;
-    const rank = ranks[idx]; const card = document.getElementById('playingCard');
-    if (card) { const suit = ['♠','♥','♦','♣'][Math.floor(Math.random() * 4)]; const sEl = card.querySelector('.card-suit'); const rEl = card.querySelector('.card-rank'); if(sEl) sEl.textContent = suit; if(rEl) rEl.textContent = rank; }
-    const isWin = idx >= 6; const mult = 1 + idx * 0.2;
-    if (rank === 'A') { finishAction(true, '🃏 ТУЗ! ДЖЕКПОТ!', mult * 2); return; }
-    finishAction(isWin, `🃏 Карта: ${rank}`, mult);
+    const chance = getSuccessChance();
+    const ranks = ['2','3','4','5','6','7','8','9','10','J','Q','K','A'];
+    let idx = Math.floor(Math.random() * ranks.length);
+    if (Math.random() * 100 < chance) idx = ranks.length - 1;
+    if (getUpgLvl('k_trump') > 0 && Math.random() * 100 < 10) idx = ranks.length - 1;
+    let rank = ranks[idx];
+    const suit = ['♠','♥','♦','♣'][Math.floor(Math.random() * 4)];
+    const card = document.getElementById('playingCard');
+    if (card) { const sEl = card.querySelector('.card-suit'); const rEl = card.querySelector('.card-rank'); if(sEl) sEl.textContent = suit; if(rEl) rEl.textContent = rank; }
+    let isWin = idx >= 6;
+    let mult = 1 + idx * 0.2;
+    let msg = `🃏 ${suit}${rank}`;
+    if (getUpgLvl('k_color') > 0 && (suit === '♥' || suit === '♦')) { mult *= 1.15; msg += ' (красное +15%)'; }
+    if (rank === 'A') { mult *= 2; msg += ' (ТУЗ ×2!)'; }
+    if (getUpgLvl('k_allin') > 0 && Math.random() * 100 < 5) {
+        isActionInProgress = false;
+        const btn = document.getElementById('actionBtn'); if (btn) btn.disabled = false;
+        state.losses++;
+        showToast('💀 Пан или пропал: пусто!', false);
+        updateUI(); saveGame();
+        return;
+    }
+    if (getUpgLvl('k_allin') > 0) mult *= 2;
+    finishAction(isWin, msg, mult);
 }
+
+// Колесо
 function resolveWheel() {
-    const sectors = [1, 1, 2, 2, 5, 10]; const chance = getSuccessChance();
-    let sector = sectors[Math.floor(Math.random() * sectors.length)]; if (Math.random() * 100 < chance) sector = sectors[sectors.length - 1];
-    const isWin = sector >= 2; finishAction(isWin, `🎡 Сектор x${sector}`, sector);
+    const sectors = [1, 1, 2, 2, 5, 10];
+    const chance = getSuccessChance();
+    let sector = sectors[Math.floor(Math.random() * sectors.length)];
+    if (Math.random() * 100 < chance) sector = sectors[sectors.length - 1];
+    if (getUpgLvl('w_gold') > 0 && Math.random() * 100 < 5) sector = 50;
+    if (getUpgLvl('w_reverse') > 0 && Math.random() * 100 < 10) sector *= 2;
+    const isWin = sector >= 2;
+    let mult = sector;
+    if (getUpgLvl('w_allin') > 0 && Math.random() * 100 < 5) {
+        isActionInProgress = false;
+        const btn = document.getElementById('actionBtn'); if (btn) btn.disabled = false;
+        state.losses++;
+        showToast('💀 Пан или пропал: пусто!', false);
+        updateUI(); saveGame();
+        return;
+    }
+    if (getUpgLvl('w_allin') > 0) mult *= 2;
+    finishAction(isWin, `🎡 Сектор x${sector}`, mult);
 }
+
+// Падение
 let dropActive = false;
 function startDrop() {
     const rock = document.getElementById('dropRock'); if (!rock) { finishAction(false, 'Ошибка'); return; }
-    dropActive = true; const speed = 1.2 - (getCurrentUpgrades()['p_speed'] || 0) * 0.05;
-    const zoneWidth = 40 + (getCurrentUpgrades()['p_zone'] || 0) * 4; const target = document.querySelector('.drop-target');
+    dropActive = true;
+    const speed = 1.2 - getUpgLvl('p_speed') * 0.05;
+    const zoneWidth = 40 + getUpgLvl('p_zone') * 4;
+    const target = document.querySelector('.drop-target');
     if (target) target.style.width = Math.min(120, zoneWidth) + 'px';
-    rock.style.transition = `top ${Math.max(0.6, speed)}s linear`; rock.style.top = '130px';
+    rock.style.transition = `top ${Math.max(0.6, speed)}s linear`;
+    rock.style.top = '130px';
     setTimeout(() => {
         if (!dropActive) return; dropActive = false;
         const rockRect = rock.getBoundingClientRect(); const targetRect = target ? target.getBoundingClientRect() : rockRect;
         const hit = rockRect.left + rockRect.width / 2 >= targetRect.left && rockRect.left + rockRect.width / 2 <= targetRect.right;
-        finishAction(hit, hit ? '🪨 Попадание!' : '🪨 Промах!', hit ? 1.5 : 0.2);
+        let mult = hit ? 1.5 : 0.2;
+        if (hit && getUpgLvl('p_allin') > 0 && Math.random() * 100 < 5) {
+            isActionInProgress = false;
+            const btn = document.getElementById('actionBtn'); if (btn) btn.disabled = false;
+            state.losses++;
+            showToast('💀 Пан или пропал: камень исчез!', false);
+            updateUI(); saveGame();
+            rock.style.top = '-30px';
+            return;
+        }
+        if (hit && getUpgLvl('p_allin') > 0) mult *= 2;
+        finishAction(hit, hit ? '🪨 Попадание!' : '🪨 Промах!', mult);
         rock.style.top = '-30px';
     }, Math.max(600, speed * 1000));
 }
+
+// Ток
 let sparkInterval = null; let sparkValue = 0; let sparkActive = false;
 function startSpark() {
     const fill = document.getElementById('sparkFill'); if (!fill) { finishAction(false, 'Ошибка'); return; }
-    sparkActive = true; sparkValue = 0; const speed = 3 + (getCurrentUpgrades()['s_speed'] || 0) * 0.2;
+    sparkActive = true; sparkValue = 0;
+    const speed = 3 + getUpgLvl('s_speed') * 0.2;
     sparkInterval = setInterval(() => { sparkValue += speed; if (sparkValue >= 100) sparkValue = 0; fill.style.height = sparkValue + '%'; }, 50);
     setTimeout(() => { if (!sparkActive) return; stopSpark(); }, 3000);
 }
 function stopSpark() {
     if (!sparkActive) return; sparkActive = false; clearInterval(sparkInterval);
-    const zoneCenter = 50; const zoneHalf = 15 + (getCurrentUpgrades()['s_zone'] || 0) * 2;
+    const zoneCenter = 50; const zoneHalf = 15 + getUpgLvl('s_zone') * 2;
     const hit = Math.abs(sparkValue - zoneCenter) <= zoneHalf;
-    finishAction(hit, hit ? '⚡ Разряд!' : '⚡ Мимо!', hit ? 2 : 0.2);
+    let mult = hit ? 2 : 0.2;
+    if (hit && getUpgLvl('s_lightning') > 0 && Math.random() * 100 < 5) { mult *= 10; showToast('⚡ МОЛНИЯ ×10!', true); }
+    if (getUpgLvl('s_allin') > 0 && Math.random() * 100 < 5) {
+        isActionInProgress = false;
+        const btn = document.getElementById('actionBtn'); if (btn) btn.disabled = false;
+        state.losses++;
+        showToast('💀 Пан или пропал: замыкание!', false);
+        updateUI(); saveGame();
+        return;
+    }
+    if (getUpgLvl('s_allin') > 0) mult *= 2;
+    finishAction(hit, hit ? '⚡ Разряд!' : '⚡ Мимо!', mult);
 }
+
+// Кристалл
 function performCrystal(chosenIdx) {
     if (isActionInProgress) return;
     isActionInProgress = true;
     const btn = document.getElementById('actionBtn'); if (btn) btn.disabled = true;
-    const correctIdx = Math.floor(Math.random() * 5);
+    const crystalCount = 5 + (getUpgLvl('cr_six') > 0 ? 1 : 0);
+    const correctIdx = Math.floor(Math.random() * crystalCount);
     const chance = getSuccessChance();
     const guaranteed = Math.random() * 100 < chance;
     const isWin = guaranteed || chosenIdx === correctIdx;
@@ -414,10 +588,20 @@ function performCrystal(chosenIdx) {
         else if (i === chosenIdx && !isWin) c.classList.add('wrong');
     });
     setTimeout(() => {
-        if (isWin) finishAction(true, '💎 Кристалл найден! x2', 2);
-        else finishAction(false, '💎 Пустой кристалл', 0.2);
+        let mult = isWin ? 2 : 0.2;
+        if (isWin && getUpgLvl('cr_dark') > 0 && Math.random() * 100 < 5) { mult *= 5; showToast('💎 Тёмный кристалл ×5!', true); }
+        if (getUpgLvl('cr_allin') > 0 && Math.random() * 100 < 5) {
+            isActionInProgress = false; if (btn) btn.disabled = false;
+            state.losses++;
+            showToast('💀 Пан или пропал: все пустые!', false);
+            updateUI(); saveGame();
+            return;
+        }
+        if (getUpgLvl('cr_allin') > 0) mult *= 2;
+        finishAction(isWin, isWin ? '💎 Кристалл найден!' : '💎 Пустой кристалл', mult);
     }, 600);
 }
+
 function finishAction(isWin, msg, mult = 1) {
     isActionInProgress = false; const btn = document.getElementById('actionBtn'); if (btn) btn.disabled = false;
     state.totalFlips++;
@@ -432,7 +616,11 @@ function finishAction(isWin, msg, mult = 1) {
         showToast(`${msg} +$${formatDecimal(reward)}`, true);
     } else {
         state.losses++; const lostChain = state.chain; let saveChain = 0;
-        const ins = getCurrentUpgrades()['c_ins'] || 0; if (ins > 0) saveChain = Math.floor(lostChain * 0.1 * ins);
+        const ins = getUpgLvl('c_ins') || 0; if (ins > 0) saveChain = Math.floor(lostChain * 0.1 * ins);
+        const shield = getUpgLvl('d_shield') * 0.2;
+        if (shield > 0) saveChain = Math.max(saveChain, Math.floor(lostChain * shield));
+        const armor = getUpgLvl('cr_armor') * 0.5;
+        if (armor > 0) saveChain = Math.max(saveChain, Math.floor(lostChain * armor));
         state.chain = saveChain; playSound('lose'); vibrate(60);
         showToast(msg, false);
     }
@@ -616,53 +804,77 @@ function doAbsolute() {
     renderItemDisplay(); updateUI(); saveGame();
 }
 
-// ================== ДЕРЕВО ==================
+// ================== РАДИАЛЬНОЕ ДЕРЕВО ==================
+function getNodePositions(count) {
+    const positions = [];
+    const radius = 140;
+    const centerX = 50, centerY = 50;
+    for (let i = 0; i < count; i++) {
+        const angle = (i / count) * Math.PI * 2 - Math.PI / 2;
+        const x = centerX + (radius * Math.cos(angle)) / 3.6;
+        const y = centerY + (radius * Math.sin(angle)) / 3.6;
+        positions.push({ x: Math.max(10, Math.min(90, x)), y: Math.max(10, Math.min(90, y)) });
+    }
+    return positions;
+}
 function isNodeUnlocked(itemId, upg, idx) {
-    const totalLvl = Object.values(state.upgrades[itemId] || {}).reduce((a, b) => a + b, 0);
-    const chainReq = upg.unlockReq || 0;
-    return state.maxChain >= chainReq || totalLvl >= idx * 5;
+    if (idx === 0) return true;
+    const prevUpg = ITEMS[itemId].upgrades[idx - 1];
+    const prevLvl = (state.upgrades[itemId] && state.upgrades[itemId][prevUpg.id]) || 0;
+    return prevLvl >= 1 && state.maxChain >= (upg.unlockReq || 0);
 }
 function renderTree() {
-    const grid = document.getElementById('treeGrid'); if (!grid) return; grid.innerHTML = '';
+    const canvas = document.getElementById('treeCanvas');
+    const svg = document.getElementById('treeSvg');
+    if (!canvas) return;
+    canvas.innerHTML = '';
+    if (svg) svg.innerHTML = '';
     const item = getCurrentItem();
+    const count = item.upgrades.length;
+    const positions = getNodePositions(count);
+    const cRect = canvas.getBoundingClientRect();
+    const centerX = cRect.width / 2;
+    const centerY = cRect.height / 2;
+    // Центральный узел
+    const centerDiv = document.createElement('div');
+    centerDiv.className = 'tree-node-center';
+    centerDiv.style.left = '50%';
+    centerDiv.style.top = '50%';
+    centerDiv.innerHTML = `<div class="tree-node-bg"></div><div class="tree-node-content"><div class="tree-node-title">${item.icon} ${item.name}</div></div>`;
+    canvas.appendChild(centerDiv);
+    // Линии от центра
+    item.upgrades.forEach((upg, i) => {
+        const pos = positions[i];
+        const x = pos.x / 100 * cRect.width;
+        const y = pos.y / 100 * cRect.height;
+        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        line.setAttribute('x1', centerX); line.setAttribute('y1', centerY);
+        line.setAttribute('x2', x); line.setAttribute('y2', y);
+        const lvl = (state.upgrades[state.currentItem] && state.upgrades[state.currentItem][upg.id]) || 0;
+        if (lvl > 0) line.classList.add('active');
+        if (svg) svg.appendChild(line);
+    });
+    // Узлы
     item.upgrades.forEach((upg, idx) => {
+        const pos = positions[idx];
         const level = (state.upgrades[state.currentItem] && state.upgrades[state.currentItem][upg.id]) || 0;
-        const cost = getUpgradeCost(state.currentItem, upg);
         const maxed = level >= upg.maxLevel;
         const unlocked = isNodeUnlocked(state.currentItem, upg, idx);
+        const cost = getUpgradeCost(state.currentItem, upg);
         const div = document.createElement('div');
-        div.className = `round-node ${maxed ? 'max' : (level > 0 ? 'unlocked' : '')} ${!unlocked ? 'locked-node' : ''}`;
-        div.innerHTML = `<div class="round-bg"></div><div class="round-content"><div class="round-title">${unlocked ? upg.name : '🔒'}</div><div class="round-level">Ур. ${level}/${upg.maxLevel}</div><div class="round-cost">${maxed ? 'МАКС' : '$' + formatMoney(cost)}</div></div>`;
-        div.onclick = (e) => { e.stopPropagation(); showNodePopup(upg, idx); };
-        grid.appendChild(div);
+        div.className = `tree-node ${maxed ? 'max' : (level > 0 ? 'unlocked' : '')} ${!unlocked ? 'locked-node' : ''}`;
+        div.style.left = pos.x + '%';
+        div.style.top = pos.y + '%';
+        div.innerHTML = `<div class="tree-node-bg"></div><div class="tree-node-content"><div class="tree-node-title">${unlocked ? upg.name : '🔒'}</div><div class="tree-node-level">${level}/${upg.maxLevel}</div><div class="tree-node-cost">${maxed ? 'МАКС' : '$' + formatMoney(cost)}</div></div>`;
+        div.onclick = (e) => { e.stopPropagation(); if (unlocked) showNodePopup(upg, idx); };
+        canvas.appendChild(div);
     });
     drawTreeLines();
 }
 function drawTreeLines() {
-    const svg = document.getElementById('treeSvg');
-    const grid = document.getElementById('treeGrid');
-    const container = document.getElementById('treeContainer');
-    if (!svg || !grid || !container) return;
-    const nodes = grid.querySelectorAll('.round-node');
-    const cRect = container.getBoundingClientRect();
-    svg.setAttribute('viewBox', `0 0 ${cRect.width} ${cRect.height}`);
-    svg.innerHTML = '';
-    for (let i = 0; i < nodes.length - 1; i++) {
-        const r1 = nodes[i].getBoundingClientRect();
-        const r2 = nodes[i + 1].getBoundingClientRect();
-        const x1 = r1.left + r1.width / 2 - cRect.left;
-        const y1 = r1.top + r1.height / 2 - cRect.top;
-        const x2 = r2.left + r2.width / 2 - cRect.left;
-        const y2 = r2.top + r2.height / 2 - cRect.top;
-        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-        line.setAttribute('x1', x1); line.setAttribute('y1', y1);
-        line.setAttribute('x2', x2); line.setAttribute('y2', y2);
-        const item = getCurrentItem();
-        const lvl1 = (state.upgrades[state.currentItem] && state.upgrades[state.currentItem][item.upgrades[i].id]) || 0;
-        if (lvl1 > 0) line.classList.add('active');
-        svg.appendChild(line);
-    }
+    // Линии уже нарисованы в renderTree, дополнительно не нужно
 }
+
 let currentPopupUpg = null;
 function showNodePopup(upg, idx) {
     const level = (state.upgrades[state.currentItem] && state.upgrades[state.currentItem][upg.id]) || 0;
@@ -672,7 +884,7 @@ function showNodePopup(upg, idx) {
     const canBuy = state.money >= cost && !maxed && unlocked;
     currentPopupUpg = upg;
     document.getElementById('nodePopupTitle').textContent = upg.name;
-    document.getElementById('nodePopupDesc').textContent = unlocked ? upg.desc : 'Узел заблокирован. Нужна серия ' + (upg.unlockReq || 0) + ' или больше уровней.';
+    document.getElementById('nodePopupDesc').textContent = unlocked ? upg.desc : 'Узел заблокирован. Прокачай предыдущий узел или набери серию ' + (upg.unlockReq || 0) + '.';
     document.getElementById('nodePopupLevel').textContent = `Уровень: ${level} / ${upg.maxLevel}`;
     document.getElementById('nodePopupCost').textContent = maxed ? 'МАКСИМУМ' : 'Стоимость: $' + formatMoney(cost);
     const btn = document.getElementById('nodePopupBuy');
@@ -693,11 +905,10 @@ function buyUpgrade(upg) {
     return true;
 }
 
-// LONG-PRESS на кнопке "Купить"
+// LONG-PRESS
 let buyHoldTimer = null;
 let buyHoldInterval = null;
 let buyHoldActive = false;
-
 function startBuyHold() {
     if (!currentPopupUpg) return;
     buyHoldActive = false;
@@ -727,7 +938,7 @@ function updatePopupState() {
     btn.textContent = maxed ? 'Максимум' : (state.money >= cost ? 'Купить (зажми для макс.)' : 'Недостаточно денег');
 }
 
-// ================== РЕНДЕР ЭТАПОВ ==================
+// ================== ЭТАПЫ ==================
 function renderStages() {
     const container = document.getElementById('stagesList'); if (!container) return; container.innerHTML = '';
     ITEM_ORDER.forEach((id, idx) => {
@@ -818,7 +1029,7 @@ function doPrestige() {
     showToast(`🔄 Коллапс! +10 🔮, сундук: ${randomArt.icon} ${randomArt.name}`, true);
     playSound('crit'); renderItemDisplay(); updateUI(); saveGame();
 }
-function saveGame() { localStorage.setItem('fateCoinSaveV13', JSON.stringify(state)); }
+function saveGame() { localStorage.setItem('fateCoinSaveV14', JSON.stringify(state)); }
 
 // ================== ПАСХАЛКА ==================
 function triggerEasterEgg() {
@@ -940,9 +1151,9 @@ function updateUI() {
     const flipStats = document.getElementById('flipStats'); if (flipStats) flipStats.textContent = `Побед: ${state.wins} | Поражений: ${state.losses}`;
     const fatePower = document.getElementById('fatePower'); if (fatePower) fatePower.textContent = state.fatePower;
     const fateBar = document.getElementById('fateBar'); if (fateBar) fateBar.style.width = Math.min(100, (state.chain / 10) * 100) + '%';
-    const insuranceText = document.getElementById('insuranceText'); if (insuranceText) insuranceText.textContent = (getCurrentUpgrades()['c_ins'] || 0) > 0 ? `Ур. ${getCurrentUpgrades()['c_ins']}` : 'Нет';
+    const insuranceText = document.getElementById('insuranceText'); if (insuranceText) insuranceText.textContent = getUpgLvl('c_ins') > 0 ? `Ур. ${getUpgLvl('c_ins')}` : 'Нет';
     const treeIncome = document.getElementById('treeIncome'); if (treeIncome) treeIncome.textContent = '+$' + formatDecimal(ips) + '/с';
-    const treeTitle = document.getElementById('treeTitle'); if (treeTitle) treeTitle.textContent = `Древо: ${item.name}`;
+    const treeTitle = document.getElementById('treeTitle'); if (treeTitle) treeTitle.textContent = item.name;
     renderTree(); renderStages(); renderLaws(); renderAchievements(); renderDaily(); renderShop(); renderArtifacts(); renderLegacy(); renderBosses(); renderProfile(); renderItemDisplay(); updateEventBanner();
     const soundSwitch = document.getElementById('soundSwitch'); if (soundSwitch) soundSwitch.classList.toggle('on', state.settings.sound);
     const vibrateSwitch = document.getElementById('vibrateSwitch'); if (vibrateSwitch) vibrateSwitch.classList.toggle('on', state.settings.vibrate);
@@ -1011,7 +1222,6 @@ if (adminResetBtn) adminResetBtn.addEventListener('click', () => {
     }
 });
 
-// Функция установки точного числа (для админки)
 window.adminSet = function(type) {
     const inputId = 'adminSet' + type.charAt(0).toUpperCase() + type.slice(1);
     const el = document.getElementById(inputId);
@@ -1073,7 +1283,7 @@ if (dailyBtn) dailyBtn.addEventListener('click', () => {
 const easterCloseBtn = document.getElementById('easterCloseBtn');
 if (easterCloseBtn) easterCloseBtn.addEventListener('click', () => { document.getElementById('easterOverlay').classList.remove('active'); });
 
-// Попап узла — обработчики
+// Попап узла
 const nodePopupClose = document.getElementById('nodePopupClose');
 if (nodePopupClose) nodePopupClose.addEventListener('click', () => { document.getElementById('nodePopup').classList.remove('active'); });
 const nodePopupBuy = document.getElementById('nodePopupBuy');
@@ -1111,7 +1321,7 @@ function init() {
             document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
             const tabEl = document.getElementById(`tab-${tab}`);
             if (tabEl) tabEl.classList.add('active');
-            if (tab === 'tree') setTimeout(drawTreeLines, 50);
+            if (tab === 'tree') setTimeout(renderTree, 60);
         });
     });
     const coinObserver = setInterval(() => {
@@ -1140,7 +1350,7 @@ function init() {
     }, 100);
     setInterval(() => renderDaily(), 60000);
     startEvents();
-    window.addEventListener('resize', () => setTimeout(drawTreeLines, 100));
+    window.addEventListener('resize', () => setTimeout(renderTree, 150));
 }
 
 init();

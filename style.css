@@ -41,10 +41,7 @@ body {
     box-shadow: 0 0 60px rgba(0,0,0,0.95);
 }
 @media (min-width: 440px) {
-    .app {
-        border-radius: 26px;
-        border: 1px solid #1e2430;
-    }
+    .app { border-radius: 26px; border: 1px solid #1e2430; }
 }
 
 /* Верхняя панель */
@@ -348,10 +345,10 @@ body {
 }
 
 /* Кристалл */
-.crystal-area { display: flex; gap: 16px; cursor: pointer; }
+.crystal-area { display: flex; gap: 14px; cursor: pointer; flex-wrap: wrap; justify-content: center; }
 .crystal {
-    width: 48px;
-    height: 68px;
+    width: 42px;
+    height: 62px;
     background: linear-gradient(135deg, #7c4dff, #b388ff, #e0d0ff);
     clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
     box-shadow: 0 0 22px rgba(124,77,255,0.55);
@@ -407,62 +404,134 @@ body {
 .stat-bar { height: 6px; background: #1e2430; border-radius: 3px; overflow: hidden; margin-bottom: 8px; }
 .stat-bar-fill { height: 100%; background: linear-gradient(90deg, var(--purple), #b388ff); width: 0%; border-radius: 3px; transition: width 0.3s ease; }
 
-/* Круглое дерево */
+/* ================== СОЗВЕЗДИЕ (РАДИАЛЬНОЕ ДЕРЕВО) ================== */
 .tree-container {
     position: relative;
-    background: radial-gradient(circle at 50% 50%, rgba(124,77,255,0.08), transparent 70%), #0d1117;
+    background: radial-gradient(circle at 50% 50%, rgba(124,77,255,0.10), transparent 65%), #0a0e15;
     border: 1px solid #1e2430;
     border-radius: 18px;
-    padding: 28px 12px;
-    min-height: 480px;
+    padding: 20px 10px 10px;
+    min-height: 540px;
     overflow: hidden;
 }
-.tree-svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
-.tree-svg line { stroke: #2a3346; stroke-width: 2; stroke-dasharray: 4 4; transition: stroke 0.3s ease; }
-.tree-svg line.active { stroke: var(--green); stroke-dasharray: none; }
-.tree-grid-round {
+.tree-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+.tree-svg line {
+    stroke: #2a3346;
+    stroke-width: 1.5;
+    stroke-dasharray: 3 4;
+    transition: stroke 0.3s ease;
+}
+.tree-svg line.active {
+    stroke: var(--gold);
+    stroke-dasharray: none;
+    filter: drop-shadow(0 0 4px rgba(255,215,0,0.6));
+}
+.tree-center-info {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: var(--muted);
+    padding: 0 6px 8px;
+}
+.tree-center-info b { color: #fff; font-size: 12px; }
+.tree-canvas {
     position: relative;
     z-index: 2;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 22px 18px;
+    width: 100%;
+    height: 440px;
 }
-.round-node {
-    position: relative;
-    width: 88px;
-    height: 88px;
+.tree-node {
+    position: absolute;
+    width: 76px;
+    height: 76px;
+    transform: translate(-50%, -50%);
+    cursor: pointer;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    cursor: pointer;
     transition: transform 0.2s ease;
 }
-.round-node:active { transform: scale(0.94); }
-.round-bg {
+.tree-node:active { transform: translate(-50%, -50%) scale(0.94); }
+.tree-node-bg {
     position: absolute;
     inset: 0;
     border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #1e2430, #141822);
+    background: radial-gradient(circle at 35% 30%, #1e2430, #12161f);
     border: 2px solid #2f384b;
-    transition: 0.25s ease;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
-.round-node.unlocked .round-bg {
-    background: radial-gradient(circle at 35% 30%, #1d3a2c, #10241a);
+.tree-node.unlocked .tree-node-bg {
+    background: radial-gradient(circle at 35% 30%, #1d3a2c, #0f2219);
     border-color: var(--green);
-    box-shadow: 0 0 18px rgba(0,230,118,0.25);
+    box-shadow: 0 0 16px rgba(0,230,118,0.25);
 }
-.round-node.max .round-bg {
-    background: radial-gradient(circle at 35% 30%, #3d331f, #241f12);
+.tree-node.max .tree-node-bg {
+    background: radial-gradient(circle at 35% 30%, #3d331f, #211c10);
     border-color: var(--gold);
-    box-shadow: 0 0 22px rgba(255,215,0,0.3);
+    box-shadow: 0 0 20px rgba(255,215,0,0.35);
 }
-.round-node.locked-node { opacity: 0.45; cursor: not-allowed; filter: grayscale(0.6); }
-.round-content { position: relative; z-index: 2; text-align: center; padding: 4px; }
-.round-title { font-size: 9px; font-weight: bold; color: #fff; line-height: 1.1; }
-.round-level { font-size: 8px; color: var(--green); margin-top: 2px; }
-.round-cost { font-size: 8px; color: var(--gold); margin-top: 2px; }
+.tree-node.locked-node {
+    opacity: 0.4;
+    cursor: not-allowed;
+    filter: grayscale(0.7);
+}
+.tree-node-center {
+    position: absolute;
+    width: 90px;
+    height: 90px;
+    transform: translate(-50%, -50%);
+    cursor: default;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 4;
+}
+.tree-node-center .tree-node-bg {
+    border-color: var(--gold);
+    background: radial-gradient(circle at 35% 30%, #2e2818, #1a1610);
+    box-shadow: 0 0 25px rgba(255,215,0,0.3);
+}
+.tree-node-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 3px;
+}
+.tree-node-title {
+    font-size: 8px;
+    font-weight: bold;
+    color: #fff;
+    line-height: 1.1;
+}
+.tree-node-level {
+    font-size: 7px;
+    color: var(--green);
+    margin-top: 1px;
+}
+.tree-node-cost {
+    font-size: 7px;
+    color: var(--gold);
+    margin-top: 1px;
+}
+.tree-hint {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+    font-size: 11px;
+    color: var(--muted);
+    padding: 8px;
+}
 
 /* Попап узла */
 .node-popup {

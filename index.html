@@ -7,7 +7,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Судьба Предметов">
-    <title>Судьба Предметов v13.0</title>
+    <title>Судьба Предметов v14.0</title>
     <link rel="manifest" href="manifest.json">
     <link rel="stylesheet" href="style.css">
 </head>
@@ -59,16 +59,16 @@
                 </div>
             </div>
 
-            <!-- ЧЕРТЁЖ -->
+            <!-- ЧЕРТЁЖ (СОЗВЕЗДИЕ) -->
             <div id="tab-tree" class="tab-content">
-                <div class="card">
-                    <div class="card-header"><span>ЧЕРТЁЖ</span><span class="income-gold" id="treeIncome">+$0/с</span></div>
-                    <div class="card-title" id="treeTitle">Древо Судьбы</div>
-                    <div class="card-desc">Нажми на узел, чтобы узнать описание. Зажми «Купить» — покупка до максимума!</div>
-                </div>
                 <div class="tree-container" id="treeContainer">
+                    <div class="tree-center-info">
+                        <div>ЧЕРТЁЖ<br><b id="treeTitle">Монета</b></div>
+                        <div style="text-align:right;">ДОХОД ЭРЫ<br><b class="income-gold" id="treeIncome">+$0/с</b></div>
+                    </div>
                     <svg class="tree-svg" id="treeSvg"></svg>
-                    <div class="tree-grid-round" id="treeGrid"></div>
+                    <div class="tree-canvas" id="treeCanvas"></div>
+                    <div class="tree-hint">🔗 Нажми на узел, чтобы узнать больше</div>
                 </div>
             </div>
 
@@ -163,7 +163,7 @@
                     <button class="btn-small" style="width:100%;padding:7px;margin-bottom:5px;background:#2a3346;" id="importBtn">Импортировать</button>
                     <button class="btn-small" style="width:100%;padding:7px;background:#ff5252;color:#fff;border:none;" id="resetBtn">Сбросить всё</button>
                 </div>
-                <div class="card"><div class="card-title">ℹ️ О игре</div><div class="card-desc">v13.0. Админка: 5 кликов по этапу вверху слева. Пароль: 12312.</div></div>
+                <div class="card"><div class="card-title">ℹ️ О игре</div><div class="card-desc">v14.0. Админка: 5 кликов по этапу вверху слева. Пароль: 12312.</div></div>
             </div>
         </div>
 
@@ -197,7 +197,7 @@
         <!-- Админ-панель -->
         <div class="admin-overlay" id="adminOverlay">
             <div class="admin-box">
-                <h3>🔐 Админ-панель v13.0</h3>
+                <h3>🔐 Админ-панель v14.0</h3>
                 <div id="adminLogin">
                     <input type="password" class="admin-input" id="adminPassword" placeholder="Введите пароль...">
                     <button class="admin-btn" id="adminLoginBtn">Войти</button>
