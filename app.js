@@ -15,7 +15,7 @@ const ITEMS = {
     dice: { id:'dice', name:'Кости', icon:'🎲', desc:'Бросай кость. 6 — джекпот.', baseReward:5, income:1, reqChain:15, reqUpgrades:60, upgrades:[
         {id:'d_edge1',name:'Грань один',desc:'+10% шанс 6',baseCost:100,costMult:1.9,maxLevel:10,unlockReq:0},
         {id:'d_edge2',name:'Грань два',desc:'+15% к награде',baseCost:150,costMult:1.8,maxLevel:15,unlockReq:0},
-        {id:'d_count',name:'Количество кубиков',desc:'Открывает бросок 2 кубиков (сумма 2-12)',baseCost:300,costMult:2.5,maxLevel:5,unlockReq:2},
+        {id:'d_count',name:'Количество кубиков',desc:'Бросок 2 кубиков (сумма 2-12)',baseCost:300,costMult:2.5,maxLevel:5,unlockReq:2},
         {id:'d_double',name:'Дубль',desc:'2 одинаковых ×2, 3 ×3, 4 ×4, 5 ×5',baseCost:500,costMult:2.4,maxLevel:5,unlockReq:5},
         {id:'d_crit',name:'Бросок судьбы',desc:'+5% шанс крита',baseCost:800,costMult:2.5,maxLevel:8,unlockReq:10},
         {id:'d_combo',name:'Комбо',desc:'+10% при серии 3+',baseCost:1200,costMult:2.4,maxLevel:10,unlockReq:15},
@@ -58,7 +58,7 @@ const ITEMS = {
         {id:'p_allin',name:'Пан или пропал',desc:'5% шанс исчезновения, но при попадании ×2',baseCost:180000,costMult:2.6,maxLevel:5,unlockReq:20},
         {id:'p_wind',name:'Ветер',desc:'Снос камня, но награда выше',baseCost:280000,costMult:2.5,maxLevel:5,unlockReq:30},
         {id:'p_grav',name:'Гравитация',desc:'Тап для замедления падения',baseCost:450000,costMult:2.6,maxLevel:3,unlockReq:40},
-        {id:'p_heavy',name:'Тяжёлый камень',desc:'+20% к награде',baseCost:700000,costMult:1.9,maxLevel:15,unlockReq:50}
+        {id:'p_reward',name:'Тяжёлый камень',desc:'+20% к награде',baseCost:700000,costMult:1.9,maxLevel:15,unlockReq:50}
     ]},
     spark: { id:'spark', name:'Ток', icon:'⚡', desc:'Останови заряд в зоне.', baseReward:1000, income:1000, reqChain:70, reqUpgrades:150, upgrades:[
         {id:'s_zone',name:'Стабилизатор',desc:'+10% к зоне',baseCost:50000,costMult:2.0,maxLevel:10,unlockReq:0},
@@ -184,7 +184,7 @@ const defaultState = {
     activeBuffs:{ autoFlip:false, instantChance:0, x2income:0, plus10chance:0 }
 };
 
-let state = JSON.parse(localStorage.getItem('fateCoinSaveV14')) || JSON.parse(JSON.stringify(defaultState));
+let state = JSON.parse(localStorage.getItem('fateCoinSaveV15')) || JSON.parse(JSON.stringify(defaultState));
 if(!state.upgrades) state.upgrades={};
 if(!state.artifacts) state.artifacts={};
 if(!state.legacy) state.legacy={};
@@ -323,8 +323,12 @@ function renderItemDisplay() {
     if (item === 'coin') {
         container.innerHTML = `<div class="coin" id="coin"><div class="coin-heads" id="coinSymbol">O</div><div class="coin-label" id="coinLabel">ОРЁЛ</div></div><div class="chance-badge" id="chanceBadge">${getSuccessChance().toFixed(0)}% ШАНС</div>`;
     } else if (item === 'dice') {
-        container.innerHTML = `<div class="dice" id="dice"></div><div class="chance-badge" id="chanceBadge">${getSuccessChance().toFixed(0)}% ШАНС</div>`;
-        renderDicePips(Math.floor(Math.random() * 6) + 1);
+        const count = 1 + Math.min(4, getUpgLvl('d_count'));
+        let html = `<div class="dice-row">`;
+        for (let i = 0; i < count; i++) html += `<div class="dice" id="dice${i}"></div>`;
+        html += `</div><div class="chance-badge" id="chanceBadge">${getSuccessChance().toFixed(0)}% ШАНС</div>`;
+        container.innerHTML = html;
+        for (let i = 0; i < count; i++) renderDicePips(Math.floor(Math.random() * 6) + 1, i);
     } else if (item === 'deck') {
         container.innerHTML = `<div class="playing-card" id="playingCard"><div class="card-suit">♠</div><div class="card-rank">A</div></div><div class="chance-badge" id="chanceBadge">${getSuccessChance().toFixed(0)}% ШАНС</div>`;
     } else if (item === 'wheel') {
@@ -340,11 +344,11 @@ function renderItemDisplay() {
         html += `</div>`;
         container.innerHTML = html;
     }
-    const itemEl = container.querySelector('.coin, .dice, .playing-card, .wheel, .drop-area, .spark-area, .crystal-area');
+    const itemEl = container.querySelector('.coin, .dice-row, .playing-card, .wheel, .drop-area, .spark-area, .crystal-area');
     if (itemEl) itemEl.addEventListener('click', handleItemClick);
 }
-function renderDicePips(n) {
-    const dice = document.getElementById('dice');
+function renderDicePips(n, idx = 0) {
+    const dice = document.getElementById('dice' + idx);
     if (!dice) return;
     const pipPositions = { 1:[4], 2:[0,8], 3:[0,4,8], 4:[0,2,6,8], 5:[0,2,4,6,8], 6:[0,2,3,5,6,8] };
     const active = pipPositions[n] || [];
@@ -372,10 +376,11 @@ function performAction() {
         if (coin && state.settings.anim) { coin.classList.remove('flipping'); void coin.offsetWidth; coin.classList.add('flipping'); }
         setTimeout(() => resolveCoin(), 450);
     } else if (item === 'dice') {
-        const diceEl = document.getElementById('dice');
-        if (diceEl && state.settings.anim) { diceEl.classList.remove('rolling'); void diceEl.offsetWidth; diceEl.classList.add('rolling'); }
+        const diceEls = document.querySelectorAll('.dice');
+        diceEls.forEach(d => { if (state.settings.anim) { d.classList.remove('rolling'); void d.offsetWidth; d.classList.add('rolling'); } });
         let rolls = 0;
-        const iv = setInterval(() => { renderDicePips(Math.floor(Math.random() * 6) + 1); rolls++; if (rolls >= 6) { clearInterval(iv); resolveDice(); } }, 65);
+        const count = diceEls.length;
+        const iv = setInterval(() => { for (let i = 0; i < count; i++) renderDicePips(Math.floor(Math.random() * 6) + 1, i); rolls++; if (rolls >= 6) { clearInterval(iv); resolveDice(); } }, 65);
     } else if (item === 'deck') {
         const card = document.getElementById('playingCard');
         if (card && state.settings.anim) { card.classList.remove('drawing'); void card.offsetWidth; card.classList.add('drawing'); }
@@ -389,7 +394,6 @@ function performAction() {
     else if (item === 'crystal') { isActionInProgress = false; if (btn) btn.disabled = false; }
 }
 
-// Бросок монеты с новыми узлами
 function resolveCoin() {
     const chance = Math.min(99, getSuccessChance());
     const allIn = getUpgLvl('c_allin') > 0;
@@ -397,7 +401,6 @@ function resolveCoin() {
     let msg = '';
     const isWin = Math.random() * 100 <= chance;
     if (allIn && Math.random() * 100 < 5) {
-        // Пан или пропал: 5% пусто
         isActionInProgress = false;
         const btn = document.getElementById('actionBtn'); if (btn) btn.disabled = false;
         state.losses++;
@@ -419,7 +422,7 @@ function resolveCoin() {
             state.chain = Math.max(0, state.chain - 1);
             showToast('🪙 Упорство: серия сохранена!', false);
             isActionInProgress = false;
-            if (btn) btn.disabled = false;
+            const btn = document.getElementById('actionBtn'); if (btn) btn.disabled = false;
             updateUI(); saveGame();
             return;
         }
@@ -427,22 +430,22 @@ function resolveCoin() {
     }
 }
 
-// Бросок костей с дублем и количеством кубиков
 function resolveDice() {
     const chance = getSuccessChance();
-    const diceCount = 1 + Math.min(4, getUpgLvl('d_count') * 1);
+    const diceEls = document.querySelectorAll('.dice');
+    const count = diceEls.length;
     const rolls = [];
-    for (let i = 0; i < diceCount; i++) {
+    for (let i = 0; i < count; i++) {
         let r = Math.floor(Math.random() * 6) + 1;
         if (Math.random() * 100 < chance) r = 6;
         if (getUpgLvl('d_gold') > 0 && Math.random() * 100 < 5) r = 6;
         rolls.push(r);
+        renderDicePips(r, i);
     }
     const sum = rolls.reduce((a, b) => a + b, 0);
     const maxRoll = Math.max(...rolls);
     let mult = 1;
     let msg = `🎲 Выпало: ${rolls.join('+')} = ${sum}`;
-    // Дубль
     if (getUpgLvl('d_double') > 0) {
         const counts = {};
         rolls.forEach(r => counts[r] = (counts[r] || 0) + 1);
@@ -460,11 +463,9 @@ function resolveDice() {
         return;
     }
     if (isWin && getUpgLvl('d_allin') > 0) mult *= 2;
-    renderDicePips(maxRoll);
     finishAction(isWin, msg, mult * (maxRoll / 3));
 }
 
-// Колода
 function resolveDeck() {
     const chance = getSuccessChance();
     const ranks = ['2','3','4','5','6','7','8','9','10','J','Q','K','A'];
@@ -492,7 +493,6 @@ function resolveDeck() {
     finishAction(isWin, msg, mult);
 }
 
-// Колесо
 function resolveWheel() {
     const sectors = [1, 1, 2, 2, 5, 10];
     const chance = getSuccessChance();
@@ -514,7 +514,6 @@ function resolveWheel() {
     finishAction(isWin, `🎡 Сектор x${sector}`, mult);
 }
 
-// Падение
 let dropActive = false;
 function startDrop() {
     const rock = document.getElementById('dropRock'); if (!rock) { finishAction(false, 'Ошибка'); return; }
@@ -545,7 +544,6 @@ function startDrop() {
     }, Math.max(600, speed * 1000));
 }
 
-// Ток
 let sparkInterval = null; let sparkValue = 0; let sparkActive = false;
 function startSpark() {
     const fill = document.getElementById('sparkFill'); if (!fill) { finishAction(false, 'Ошибка'); return; }
@@ -572,7 +570,6 @@ function stopSpark() {
     finishAction(hit, hit ? '⚡ Разряд!' : '⚡ Мимо!', mult);
 }
 
-// Кристалл
 function performCrystal(chosenIdx) {
     if (isActionInProgress) return;
     isActionInProgress = true;
@@ -804,15 +801,14 @@ function doAbsolute() {
     renderItemDisplay(); updateUI(); saveGame();
 }
 
-// ================== РАДИАЛЬНОЕ ДЕРЕВО ==================
+// ================== РАДИАЛЬНОЕ ДЕРЕВО (ИСПРАВЛЕНО) ==================
 function getNodePositions(count) {
     const positions = [];
-    const radius = 140;
-    const centerX = 50, centerY = 50;
+    const radius = 38;
     for (let i = 0; i < count; i++) {
         const angle = (i / count) * Math.PI * 2 - Math.PI / 2;
-        const x = centerX + (radius * Math.cos(angle)) / 3.6;
-        const y = centerY + (radius * Math.sin(angle)) / 3.6;
+        const x = 50 + radius * Math.cos(angle);
+        const y = 50 + radius * Math.sin(angle);
         positions.push({ x: Math.max(10, Math.min(90, x)), y: Math.max(10, Math.min(90, y)) });
     }
     return positions;
@@ -823,38 +819,50 @@ function isNodeUnlocked(itemId, upg, idx) {
     const prevLvl = (state.upgrades[itemId] && state.upgrades[itemId][prevUpg.id]) || 0;
     return prevLvl >= 1 && state.maxChain >= (upg.unlockReq || 0);
 }
+
 function renderTree() {
     const canvas = document.getElementById('treeCanvas');
     const svg = document.getElementById('treeSvg');
     if (!canvas) return;
+    const cRect = canvas.getBoundingClientRect();
+    const width = cRect.width || 370;
+    const height = cRect.height || 460;
     canvas.innerHTML = '';
-    if (svg) svg.innerHTML = '';
+    if (svg) {
+        svg.innerHTML = '';
+        svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+        svg.style.width = width + 'px';
+        svg.style.height = height + 'px';
+        svg.style.left = canvas.offsetLeft + 'px';
+        svg.style.top = canvas.offsetTop + 'px';
+    }
     const item = getCurrentItem();
     const count = item.upgrades.length;
     const positions = getNodePositions(count);
-    const cRect = canvas.getBoundingClientRect();
-    const centerX = cRect.width / 2;
-    const centerY = cRect.height / 2;
-    // Центральный узел
+    const centerX = width / 2;
+    const centerY = height / 2;
+
     const centerDiv = document.createElement('div');
     centerDiv.className = 'tree-node-center';
     centerDiv.style.left = '50%';
     centerDiv.style.top = '50%';
     centerDiv.innerHTML = `<div class="tree-node-bg"></div><div class="tree-node-content"><div class="tree-node-title">${item.icon} ${item.name}</div></div>`;
     canvas.appendChild(centerDiv);
-    // Линии от центра
+
     item.upgrades.forEach((upg, i) => {
         const pos = positions[i];
-        const x = pos.x / 100 * cRect.width;
-        const y = pos.y / 100 * cRect.height;
+        const x = (pos.x / 100) * width;
+        const y = (pos.y / 100) * height;
         const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-        line.setAttribute('x1', centerX); line.setAttribute('y1', centerY);
-        line.setAttribute('x2', x); line.setAttribute('y2', y);
+        line.setAttribute('x1', centerX);
+        line.setAttribute('y1', centerY);
+        line.setAttribute('x2', x);
+        line.setAttribute('y2', y);
         const lvl = (state.upgrades[state.currentItem] && state.upgrades[state.currentItem][upg.id]) || 0;
         if (lvl > 0) line.classList.add('active');
         if (svg) svg.appendChild(line);
     });
-    // Узлы
+
     item.upgrades.forEach((upg, idx) => {
         const pos = positions[idx];
         const level = (state.upgrades[state.currentItem] && state.upgrades[state.currentItem][upg.id]) || 0;
@@ -869,10 +877,6 @@ function renderTree() {
         div.onclick = (e) => { e.stopPropagation(); if (unlocked) showNodePopup(upg, idx); };
         canvas.appendChild(div);
     });
-    drawTreeLines();
-}
-function drawTreeLines() {
-    // Линии уже нарисованы в renderTree, дополнительно не нужно
 }
 
 let currentPopupUpg = null;
@@ -1029,7 +1033,7 @@ function doPrestige() {
     showToast(`🔄 Коллапс! +10 🔮, сундук: ${randomArt.icon} ${randomArt.name}`, true);
     playSound('crit'); renderItemDisplay(); updateUI(); saveGame();
 }
-function saveGame() { localStorage.setItem('fateCoinSaveV14', JSON.stringify(state)); }
+function saveGame() { localStorage.setItem('fateCoinSaveV15', JSON.stringify(state)); }
 
 // ================== ПАСХАЛКА ==================
 function triggerEasterEgg() {
@@ -1154,7 +1158,9 @@ function updateUI() {
     const insuranceText = document.getElementById('insuranceText'); if (insuranceText) insuranceText.textContent = getUpgLvl('c_ins') > 0 ? `Ур. ${getUpgLvl('c_ins')}` : 'Нет';
     const treeIncome = document.getElementById('treeIncome'); if (treeIncome) treeIncome.textContent = '+$' + formatDecimal(ips) + '/с';
     const treeTitle = document.getElementById('treeTitle'); if (treeTitle) treeTitle.textContent = item.name;
-    renderTree(); renderStages(); renderLaws(); renderAchievements(); renderDaily(); renderShop(); renderArtifacts(); renderLegacy(); renderBosses(); renderProfile(); renderItemDisplay(); updateEventBanner();
+    const treeTab = document.getElementById('tab-tree');
+    if (treeTab && treeTab.classList.contains('active')) renderTree();
+    renderStages(); renderLaws(); renderAchievements(); renderDaily(); renderShop(); renderArtifacts(); renderLegacy(); renderBosses(); renderProfile(); renderItemDisplay(); updateEventBanner();
     const soundSwitch = document.getElementById('soundSwitch'); if (soundSwitch) soundSwitch.classList.toggle('on', state.settings.sound);
     const vibrateSwitch = document.getElementById('vibrateSwitch'); if (vibrateSwitch) vibrateSwitch.classList.toggle('on', state.settings.vibrate);
     const animSwitch = document.getElementById('animSwitch'); if (animSwitch) animSwitch.classList.toggle('on', state.settings.anim);
@@ -1283,7 +1289,6 @@ if (dailyBtn) dailyBtn.addEventListener('click', () => {
 const easterCloseBtn = document.getElementById('easterCloseBtn');
 if (easterCloseBtn) easterCloseBtn.addEventListener('click', () => { document.getElementById('easterOverlay').classList.remove('active'); });
 
-// Попап узла
 const nodePopupClose = document.getElementById('nodePopupClose');
 if (nodePopupClose) nodePopupClose.addEventListener('click', () => { document.getElementById('nodePopup').classList.remove('active'); });
 const nodePopupBuy = document.getElementById('nodePopupBuy');
@@ -1321,7 +1326,11 @@ function init() {
             document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
             const tabEl = document.getElementById(`tab-${tab}`);
             if (tabEl) tabEl.classList.add('active');
-            if (tab === 'tree') setTimeout(renderTree, 60);
+            if (tab === 'tree') {
+                setTimeout(renderTree, 60);
+                setTimeout(renderTree, 250);
+                setTimeout(renderTree, 600);
+            }
         });
     });
     const coinObserver = setInterval(() => {

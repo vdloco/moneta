@@ -7,13 +7,12 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Судьба Предметов">
-    <title>Судьба Предметов v14.0</title>
+    <title>Судьба Предметов v15.0</title>
     <link rel="manifest" href="manifest.json">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="app">
-        <!-- Верхняя панель -->
         <div class="top-bar">
             <div class="stage-info" id="secretTrigger">
                 <span id="stageIcon">🪙</span>
@@ -25,7 +24,6 @@
             </div>
         </div>
 
-        <!-- Контент -->
         <div class="content">
             <!-- ИГРА -->
             <div id="tab-game" class="tab-content active">
@@ -59,15 +57,15 @@
                 </div>
             </div>
 
-            <!-- ЧЕРТЁЖ (СОЗВЕЗДИЕ) -->
+            <!-- ДЕРЕВО -->
             <div id="tab-tree" class="tab-content">
                 <div class="tree-container" id="treeContainer">
                     <div class="tree-center-info">
                         <div>ЧЕРТЁЖ<br><b id="treeTitle">Монета</b></div>
                         <div style="text-align:right;">ДОХОД ЭРЫ<br><b class="income-gold" id="treeIncome">+$0/с</b></div>
                     </div>
-                    <svg class="tree-svg" id="treeSvg"></svg>
                     <div class="tree-canvas" id="treeCanvas"></div>
+                    <svg class="tree-svg" id="treeSvg"></svg>
                     <div class="tree-hint">🔗 Нажми на узел, чтобы узнать больше</div>
                 </div>
             </div>
@@ -113,7 +111,7 @@
             <div id="tab-legacy" class="tab-content">
                 <div class="card">
                     <div class="card-title">✨ Наследие</div>
-                    <div class="card-desc">Глобальные таланты за Эссенцию. Не сбрасываются никогда.</div>
+                    <div class="card-desc">Глобальные таланты за Эссенцию.</div>
                     <div style="font-size:13px;color:#b388ff;font-weight:bold;">Эссенция: <span id="essenceDisplay">0</span></div>
                 </div>
                 <div class="legacy-grid" id="legacyGrid"></div>
@@ -138,7 +136,7 @@
 
             <!-- ДОСТИЖЕНИЯ -->
             <div id="tab-achievements" class="tab-content">
-                <div class="card"><div class="card-title">🏆 Достижения</div><div class="card-desc">Награда: 🔮 Осколки Судьбы (1–50)</div></div>
+                <div class="card"><div class="card-title">🏆 Достижения</div><div class="card-desc">Награда: 🔮 Осколки</div></div>
                 <div class="achieve-grid" id="achieveGrid"></div>
             </div>
 
@@ -163,11 +161,10 @@
                     <button class="btn-small" style="width:100%;padding:7px;margin-bottom:5px;background:#2a3346;" id="importBtn">Импортировать</button>
                     <button class="btn-small" style="width:100%;padding:7px;background:#ff5252;color:#fff;border:none;" id="resetBtn">Сбросить всё</button>
                 </div>
-                <div class="card"><div class="card-title">ℹ️ О игре</div><div class="card-desc">v14.0. Админка: 5 кликов по этапу вверху слева. Пароль: 12312.</div></div>
+                <div class="card"><div class="card-title">ℹ️ О игре</div><div class="card-desc">v15.0. Админка: 5 кликов по этапу вверху слева. Пароль: 12312.</div></div>
             </div>
         </div>
 
-        <!-- Нижняя навигация -->
         <div class="bottom-nav">
             <div class="nav-item active" data-tab="game"><div class="nav-icon">🎯</div><span>Игра</span></div>
             <div class="nav-item" data-tab="tree"><div class="nav-icon">🌳</div><span>Древо</span></div>
@@ -182,7 +179,6 @@
             <div class="nav-item" data-tab="settings"><div class="nav-icon">⚙️</div><span>Настр.</span></div>
         </div>
 
-        <!-- Попап узла -->
         <div class="node-popup" id="nodePopup">
             <div class="node-popup-box">
                 <div class="node-popup-title" id="nodePopupTitle">Название</div>
@@ -194,10 +190,9 @@
             </div>
         </div>
 
-        <!-- Админ-панель -->
         <div class="admin-overlay" id="adminOverlay">
             <div class="admin-box">
-                <h3>🔐 Админ-панель v14.0</h3>
+                <h3>🔐 Админ-панель v15.0</h3>
                 <div id="adminLogin">
                     <input type="password" class="admin-input" id="adminPassword" placeholder="Введите пароль...">
                     <button class="admin-btn" id="adminLoginBtn">Войти</button>
@@ -221,17 +216,14 @@
                         <input type="number" id="adminSetFate" placeholder="Сила (⚡)">
                         <button onclick="adminSet('fatePower')">ОК</button>
                     </div>
-
                     <div class="admin-section-title">💰 Быстрые добавки</div>
                     <button class="admin-btn green" id="adminMoneyBtn">+$1,000,000</button>
                     <button class="admin-btn gold" id="adminShardsBtn">+100 Осколков</button>
                     <button class="admin-btn gold" id="adminEssenceBtn">+10 Эссенции</button>
-
                     <div class="admin-section-title">🚀 Прогресс</div>
                     <button class="admin-btn purple" id="adminStageBtn">Открыть все этапы</button>
                     <button class="admin-btn purple" id="adminMaxUpgradesBtn">Макс. улучшения (текущий)</button>
                     <button class="admin-btn purple" id="adminStabilizeBtn">Стабилизировать этап</button>
-
                     <div class="admin-section-title">🧪 Эксперименты</div>
                     <button class="admin-btn dark" id="adminAutoBtn">Авто-бросок вкл/выкл</button>
                     <button class="admin-btn dark" id="adminPuzzleBtn">Открыть пасхалку</button>
@@ -241,7 +233,6 @@
             </div>
         </div>
 
-        <!-- Пасхалка -->
         <div class="easter-overlay" id="easterOverlay">
             <div class="easter-icon">🥚</div>
             <div class="easter-title">Ты нашёл Пасхалку!</div>

@@ -198,28 +198,27 @@ body {
 .coin.tails { background: radial-gradient(circle at 30% 30%, #d0d0d0, #999 40%, #555 80%, #2a2a2a); color: #ddd; border-color: #aaa; }
 
 /* Кости */
+.dice-row { display: flex; gap: 10px; justify-content: center; }
 .dice {
-    width: 115px;
-    height: 115px;
+    width: 80px;
+    height: 80px;
     background: linear-gradient(145deg, #fff, #d8d8e0);
-    border-radius: 18px;
-    box-shadow: 0 0 35px rgba(255,255,255,0.35);
+    border-radius: 14px;
+    box-shadow: 0 0 25px rgba(255,255,255,0.3);
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     grid-template-rows: repeat(3, 1fr);
-    padding: 13px;
-    gap: 5px;
+    padding: 9px;
+    gap: 3px;
     cursor: pointer;
-    transition: transform 0.12s ease;
 }
-.dice:active { transform: scale(0.93); }
 .dice.rolling { animation: diceRoll 0.4s ease both; }
 @keyframes diceRoll {
     0% { transform: rotate(0deg) scale(1); }
     50% { transform: rotate(180deg) scale(1.08); }
     100% { transform: rotate(360deg) scale(1); }
 }
-.pip { width: 17px; height: 17px; background: #1a1a1a; border-radius: 50%; align-self: center; justify-self: center; opacity: 0; transition: opacity 0.08s; }
+.pip { width: 12px; height: 12px; background: #1a1a1a; border-radius: 50%; align-self: center; justify-self: center; opacity: 0; transition: opacity 0.08s; }
 .pip.on { opacity: 1; }
 
 /* Колода */
@@ -345,10 +344,10 @@ body {
 }
 
 /* Кристалл */
-.crystal-area { display: flex; gap: 14px; cursor: pointer; flex-wrap: wrap; justify-content: center; }
+.crystal-area { display: flex; gap: 10px; cursor: pointer; flex-wrap: wrap; justify-content: center; }
 .crystal {
-    width: 42px;
-    height: 62px;
+    width: 38px;
+    height: 56px;
     background: linear-gradient(135deg, #7c4dff, #b388ff, #e0d0ff);
     clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
     box-shadow: 0 0 22px rgba(124,77,255,0.55);
@@ -404,21 +403,36 @@ body {
 .stat-bar { height: 6px; background: #1e2430; border-radius: 3px; overflow: hidden; margin-bottom: 8px; }
 .stat-bar-fill { height: 100%; background: linear-gradient(90deg, var(--purple), #b388ff); width: 0%; border-radius: 3px; transition: width 0.3s ease; }
 
-/* ================== СОЗВЕЗДИЕ (РАДИАЛЬНОЕ ДЕРЕВО) ================== */
+/* ================== РАДИАЛЬНОЕ ДЕРЕВО ================== */
 .tree-container {
     position: relative;
-    background: radial-gradient(circle at 50% 50%, rgba(124,77,255,0.10), transparent 65%), #0a0e15;
+    background: radial-gradient(circle at 50% 50%, rgba(124,77,255,0.12), transparent 65%), #0a0e15;
     border: 1px solid #1e2430;
     border-radius: 18px;
-    padding: 20px 10px 10px;
-    min-height: 540px;
+    padding: 10px 8px;
     overflow: hidden;
+}
+.tree-center-info {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: var(--muted);
+    padding: 0 6px 6px;
+}
+.tree-center-info b { color: #fff; font-size: 12px; }
+.tree-canvas {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 460px;
+    min-height: 460px;
 }
 .tree-svg {
     position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
+    top: 0;
+    left: 0;
     z-index: 1;
     pointer-events: none;
 }
@@ -433,26 +447,10 @@ body {
     stroke-dasharray: none;
     filter: drop-shadow(0 0 4px rgba(255,215,0,0.6));
 }
-.tree-center-info {
-    position: relative;
-    z-index: 3;
-    display: flex;
-    justify-content: space-between;
-    font-size: 10px;
-    color: var(--muted);
-    padding: 0 6px 8px;
-}
-.tree-center-info b { color: #fff; font-size: 12px; }
-.tree-canvas {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    height: 440px;
-}
 .tree-node {
     position: absolute;
-    width: 76px;
-    height: 76px;
+    width: 68px;
+    height: 68px;
     transform: translate(-50%, -50%);
     cursor: pointer;
     display: flex;
@@ -460,6 +458,7 @@ body {
     align-items: center;
     justify-content: center;
     transition: transform 0.2s ease;
+    z-index: 3;
 }
 .tree-node:active { transform: translate(-50%, -50%) scale(0.94); }
 .tree-node-bg {
@@ -487,8 +486,8 @@ body {
 }
 .tree-node-center {
     position: absolute;
-    width: 90px;
-    height: 90px;
+    width: 80px;
+    height: 80px;
     transform: translate(-50%, -50%);
     cursor: default;
     display: flex;
@@ -500,16 +499,16 @@ body {
 .tree-node-center .tree-node-bg {
     border-color: var(--gold);
     background: radial-gradient(circle at 35% 30%, #2e2818, #1a1610);
-    box-shadow: 0 0 25px rgba(255,215,0,0.3);
+    box-shadow: 0 0 25px rgba(255,215,0,0.35);
 }
 .tree-node-content {
     position: relative;
     z-index: 2;
     text-align: center;
-    padding: 3px;
+    padding: 2px;
 }
 .tree-node-title {
-    font-size: 8px;
+    font-size: 7px;
     font-weight: bold;
     color: #fff;
     line-height: 1.1;
@@ -517,20 +516,18 @@ body {
 .tree-node-level {
     font-size: 7px;
     color: var(--green);
-    margin-top: 1px;
 }
 .tree-node-cost {
     font-size: 7px;
     color: var(--gold);
-    margin-top: 1px;
 }
 .tree-hint {
     position: relative;
-    z-index: 3;
+    z-index: 5;
     text-align: center;
     font-size: 11px;
     color: var(--muted);
-    padding: 8px;
+    padding: 8px 6px 2px;
 }
 
 /* Попап узла */
